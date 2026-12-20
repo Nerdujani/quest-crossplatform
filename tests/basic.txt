@@ -1,0 +1,8 @@
+look
+inventory
+help
+west
+north
+west
+blah blah
+q

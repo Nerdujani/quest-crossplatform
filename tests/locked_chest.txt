@@ -1,0 +1,11 @@
+e
+take lamp
+s
+n
+take sword
+e
+e
+n
+n
+take treasure
+q
