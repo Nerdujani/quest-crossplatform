@@ -1,0 +1,23 @@
+# Каталог сборки: артефакты CMake/Ninja (qvm.exe, qcc.exe и пр.)
+build/
+
+# Портативный тулчейн (MinGW, CMake, emsdk, cc65): тяжёлый,
+# ставится по инструкции из README, в историю не входит.
+toolchain/
+
+# Промежуточные файлы компиляции и бинарники
+*.o
+*.obj
+*.exe
+*.wasm
+
+# Одноразовые дампы и черновики отладки в checks\
+checks/*_out.txt
+checks/*disasm*.txt
+checks/game_dbg.qbc
+checks/tmp_cmd_test.txt
+checks/tmp_probe_exit.js
+checks/tmp_test.qbc
+checks/tmp_test.qst
+checks/tmp_webwin_a.txt
+checks/tmp_webwin_b.txt
