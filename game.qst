@@ -1,0 +1,291 @@
+// =====================================================================
+//  ADVENTURE QUEST -- a simplified port of Infocom's Adventure (1976)
+//  Written in the QUEST language for the QUEST bytecode VM.
+//
+//  World: 8 rooms connected by paths. The player must find the sword,
+//  lamp and key, slay the dragon, enter the dark room, unlock the
+//  treasure chest and carry the treasure back to the West of House.
+//
+//  Commands: north/south/east/west (n/s/e/w), take <item>, drop <item>,
+//            look, inventory, help, quit
+// =====================================================================
+
+// ------------------------- world state ------------------------------
+int room = 1;            // current room (1..8)
+int dragon_alive = 1;    // 1 = the dragon still guards the cave
+
+// item locations: room id, or 0 = carried by the player
+int sword_room = 3;      // lying in the Forest
+int lamp_room = 2;       // lying North of House
+int key_room = 5;        // lying in the Valley
+int treasure_room = 6;   // lying in the Dark Room (locked)
+
+int has_sword = 0;
+int has_lamp = 0;
+int has_key = 0;
+int has_treasure = 0;
+
+// ------------------------- helpers ----------------------------------
+
+fn show_help() {
+    print("Commands:\n");
+    print("  north / south / east / west  (or n, s, e, w)  -- move\n");
+    print("  take <item> / drop <item>                     -- pick up / put down\n");
+    print("  look (l)   inventory (i)   help (h)   quit (q)\n");
+    print("Goal: find the treasure and carry it back to the West of House.\n");
+}
+
+fn describe() {
+    if (room == 1) {
+        print("West of House\n");
+        print("You are west of the house. A path leads east and north.\n");
+    } else if (room == 2) {
+        print("North of House\n");
+        print("You are north of the house. Paths lead south and north.\n");
+    } else if (room == 3) {
+        print("Forest\n");
+        print("Tall trees surround you. A path leads south and east.\n");
+    } else if (room == 4) {
+        print("Canyon View\n");
+        print("A deep canyon stretches before you. Paths lead south, west and north.\n");
+    } else if (room == 5) {
+        print("Valley\n");
+        print("A small stream murmurs here. Paths lead west, east and south.\n");
+    } else if (room == 6) {
+        print("Dark Room\n");
+        print("Your lamp reveals a small chamber with an ancient chest.\n");
+    } else if (room == 7) {
+        print("Cave\n");
+        if (dragon_alive == 1) {
+            print("A fierce dragon guards the cave!\n");
+        } else {
+            print("The cave is quiet now that the dragon is gone.\n");
+        }
+    } else {
+        print("Grating Room\n");
+        print("A steel grating blocks the way down. A path leads north.\n");
+    }
+    if (sword_room == room) print("A sword lies here.\n");
+    if (lamp_room == room) print("An oil lamp lies here.\n");
+    if (key_room == room) print("A small key lies here.\n");
+    if (treasure_room == room) print("A treasure chest lies here.\n");
+}
+
+fn inventory() {
+    int count = 0;
+    if (has_sword == 1) count = count + 1;
+    if (has_lamp == 1) count = count + 1;
+    if (has_key == 1) count = count + 1;
+    if (has_treasure == 1) count = count + 1;
+    if (count == 0) {
+        print("You are carrying nothing.\n");
+        return;
+    }
+    print("You are carrying:\n");
+    if (has_sword == 1) print("  a sword\n");
+    if (has_lamp == 1) print("  an oil lamp\n");
+    if (has_key == 1) print("  a small key\n");
+    if (has_treasure == 1) print("  the treasure\n");
+}
+
+fn win_game() {
+    print("\nYou arrive home carrying the treasure!\n");
+    print("        ***  Y O U   W I N  ***\n");
+    exit(0);
+}
+
+fn enter_room(r: int) {
+    room = r;
+    if (r == 7 && dragon_alive == 1) {
+        if (has_sword == 1) {
+            dragon_alive = 0;
+            print("You slay the fierce dragon with your sword!\n");
+        } else {
+            print("The dragon lunges at you! You are eaten.\n");
+            print("             ***  G A M E   O V E R  ***\n");
+            exit(1);
+        }
+    }
+    describe();
+    if (r == 1 && has_treasure == 1) win_game();
+}
+
+// dir: 1 = north, 2 = south, 3 = east, 4 = west
+fn go(dir: int) {
+    int next = 0;
+    if (dir == 1) {
+        if (room == 1) next = 3;
+        else if (room == 2) next = 4;
+        else if (room == 4) next = 7;
+        else if (room == 7) next = 6;
+        else if (room == 8) next = 5;
+    } else if (dir == 2) {
+        if (room == 2) next = 1;
+        else if (room == 4) next = 2;
+        else if (room == 5) next = 8;
+        else if (room == 6) next = 7;
+        else if (room == 7) next = 4;
+    } else if (dir == 3) {
+        if (room == 1) next = 2;
+        else if (room == 3) next = 5;
+        else if (room == 5) next = 4;
+    } else {
+        if (room == 2) next = 1;
+        else if (room == 4) next = 5;
+        else if (room == 5) next = 3;
+    }
+    if (next == 0) {
+        print("You can't go that way.\n");
+        return;
+    }
+    if (next == 6 && has_lamp == 0) {
+        print("It is pitch dark in there. You need a light source.\n");
+        return;
+    }
+    enter_room(next);
+}
+
+fn try_take(noun: str) {
+    if (find(noun, "sword", 0) >= 0) {
+        if (sword_room == room) {
+            sword_room = 0;
+            has_sword = 1;
+            print("You take the sword.\n");
+        } else {
+            print("You don't see a sword here.\n");
+        }
+        return;
+    }
+    if (find(noun, "lamp", 0) >= 0) {
+        if (lamp_room == room) {
+            lamp_room = 0;
+            has_lamp = 1;
+            print("You take the oil lamp.\n");
+        } else {
+            print("You don't see a lamp here.\n");
+        }
+        return;
+    }
+    if (find(noun, "key", 0) >= 0) {
+        if (key_room == room) {
+            key_room = 0;
+            has_key = 1;
+            print("You take the small key.\n");
+        } else {
+            print("You don't see a key here.\n");
+        }
+        return;
+    }
+    if (find(noun, "treasure", 0) >= 0 || find(noun, "chest", 0) >= 0) {
+        if (treasure_room != room) {
+            print("You don't see a treasure chest here.\n");
+            return;
+        }
+        if (has_key == 0) {
+            print("The chest is locked. You need a key.\n");
+            return;
+        }
+        treasure_room = 0;
+        has_treasure = 1;
+        print("You unlock the chest and take the treasure!\n");
+        return;
+    }
+    print("You see nothing special about that.\n");
+}
+
+fn try_drop(noun: str) {
+    if (find(noun, "sword", 0) >= 0) {
+        if (has_sword == 0) {
+            print("You are not carrying a sword.\n");
+            return;
+        }
+        sword_room = room;
+        has_sword = 0;
+        print("You drop the sword.\n");
+        return;
+    }
+    if (find(noun, "lamp", 0) >= 0) {
+        if (has_lamp == 0) {
+            print("You are not carrying a lamp.\n");
+            return;
+        }
+        lamp_room = room;
+        has_lamp = 0;
+        print("You drop the lamp.\n");
+        return;
+    }
+    if (find(noun, "key", 0) >= 0) {
+        if (has_key == 0) {
+            print("You are not carrying a key.\n");
+            return;
+        }
+        key_room = room;
+        has_key = 0;
+        print("You drop the key.\n");
+        return;
+    }
+    if (find(noun, "treasure", 0) >= 0 || find(noun, "chest", 0) >= 0) {
+        if (has_treasure == 0) {
+            print("You are not carrying the treasure.\n");
+            return;
+        }
+        treasure_room = room;
+        has_treasure = 0;
+        print("You drop the treasure.\n");
+        return;
+    }
+    print("You see nothing special about that.\n");
+}
+
+// ------------------------- main loop --------------------------------
+
+fn main() {
+    print("================================================================\n");
+    print("                        ADVENTURE QUEST                        \n");
+    print("         A simplified port of Infocom's Adventure (1976)       \n");
+    print("================================================================\n");
+    print("Type 'help' for a list of commands.\n\n");
+    describe();
+    while (1) {
+        int m = mark();
+        str line = readln();
+        str cmd = lower(line);
+        if (cmd == "north" || cmd == "n") {
+            go(1);
+        } else if (cmd == "south" || cmd == "s") {
+            go(2);
+        } else if (cmd == "east" || cmd == "e") {
+            go(3);
+        } else if (cmd == "west" || cmd == "w") {
+            go(4);
+        } else if (cmd == "look" || cmd == "l") {
+            describe();
+        } else if (cmd == "inventory" || cmd == "i") {
+            inventory();
+        } else if (cmd == "help" || cmd == "h" || cmd == "?") {
+            show_help();
+        } else if (cmd == "quit" || cmd == "q") {
+            exit(0);
+        } else if (cmd == "take" || cmd == "get" || cmd == "drop") {
+            print("Take or drop what?\n");
+        } else {
+            int p = find(cmd, "take ", 0);
+            if (p == 0) {
+                try_take(substr(cmd, 5, len(cmd) - 5));
+            } else {
+                p = find(cmd, "get ", 0);
+                if (p == 0) {
+                    try_take(substr(cmd, 4, len(cmd)  - 4));
+                } else {
+                    p = find(cmd, "drop ", 0);
+                    if (p == 0) {
+                        try_drop(substr(cmd, 5, len(cmd) - 5));
+                    } else {
+                        print("I don't understand that. Type 'help' for commands.\n");
+                    }
+                }
+            }
+        }
+        release(m);
+    }
+}
