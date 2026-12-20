@@ -1,0 +1,7 @@
+north
+take sword
+east
+east
+north
+north
+quit

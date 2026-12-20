@@ -1,0 +1,20 @@
+look
+help
+inventory
+north
+take sword
+east
+take key
+east
+south
+take lamp
+inventory
+north
+north
+inventory
+north
+take treasure
+south
+south
+south
+south
