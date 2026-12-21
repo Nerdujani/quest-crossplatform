@@ -1,0 +1,40 @@
+*.pyc
+__pycache__
+
+# Support for --embedded configs
+/.emscripten
+/.emscripten.old
+/.emscripten_cache
+/.emscripten_cache__last_clear
+/.emscripten_sanity
+/.emscripten_sanity_wasm
+
+# Tags files that get generated at runtime
+/emscripten-releases-tot.txt
+
+# File that get download/extracted by emsdk itself
+# NOTE (portable build): upstream/node/python are KEPT on purpose — they hold
+# the clang/LLVM binaries and the node runtime that build_web.bat needs, so a
+# second device can build the web version straight from a clone. Do not re-ignore.
+/ccache
+/gnu
+#/upstream
+/fastcomp
+/fastcomp-clang/
+/llvm
+/ninja
+/releases
+/clang
+/emscripten
+/git
+#/node
+#/python
+/temp
+/downloads
+/crunch
+/java
+/mingw
+/spidermonkey
+/binaryen
+/firefox
+/cmake

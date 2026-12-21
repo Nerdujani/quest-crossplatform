@@ -1,0 +1,31 @@
+{
+  "a.out.js": 2596,
+  "a.out.js.gz": 1142,
+  "a.out.nodebug.wasm": 547,
+  "a.out.nodebug.wasm.gz": 398,
+  "total": 3143,
+  "total_gz": 1540,
+  "sent": [],
+  "imports": [],
+  "exports": [
+    "__indirect_function_table",
+    "__rodata_end",
+    "__rodata_start",
+    "__wasm_call_ctors",
+    "_emscripten_stack_alloc",
+    "_emscripten_stack_restore",
+    "add",
+    "emscripten_stack_get_current",
+    "global_val",
+    "memory",
+    "setThrew"
+  ],
+  "funcs": [
+    "$__wasm_call_ctors",
+    "$_emscripten_stack_alloc",
+    "$_emscripten_stack_restore",
+    "$add",
+    "$emscripten_stack_get_current",
+    "$setThrew"
+  ]
+}

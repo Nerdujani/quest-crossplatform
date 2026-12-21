@@ -1,0 +1,25 @@
+{
+  "a.out.js": 22156,
+  "a.out.js.gz": 9230,
+  "a.out.nodebug.wasm": 1187,
+  "a.out.nodebug.wasm.gz": 725,
+  "total": 23343,
+  "total_gz": 9955,
+  "sent": [
+    "a (fd_write)"
+  ],
+  "imports": [
+    "a (fd_write)"
+  ],
+  "exports": [
+    "b (memory)",
+    "c (main)"
+  ],
+  "funcs": [
+    "$__emscripten_stdout_close",
+    "$__emscripten_stdout_seek",
+    "$__stdio_write",
+    "$__towrite",
+    "$main"
+  ]
+}

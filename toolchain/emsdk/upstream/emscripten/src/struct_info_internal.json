@@ -1,0 +1,56 @@
+[
+    // ===========================================
+    // libc - internal
+    // ===========================================
+    {
+        "file": "pthread_impl.h",
+        "structs": {
+            "pthread": [
+              "profilerBlock",
+              "stack",
+              "stack_size",
+              "waiting_async"
+            ],
+            "pthread_attr_t#": [
+              "_a_transferredcanvases"
+            ],
+            "thread_profiler_block": [
+              "threadStatus",
+              "timeSpentInStatus",
+              "name"
+            ]
+        }
+    },
+    {
+        "file": "threading_internal.h",
+        "defines": [
+            "EM_THREAD_STATUS_NOTSTARTED",
+            "EM_THREAD_STATUS_RUNNING",
+            "EM_THREAD_STATUS_SLEEPING",
+            "EM_THREAD_STATUS_WAITFUTEX",
+            "EM_THREAD_STATUS_WAITMUTEX",
+            "EM_THREAD_STATUS_WAITPROXY",
+            "EM_THREAD_STATUS_FINISHED",
+            "EM_THREAD_STATUS_NUMFIELDS",
+            "EM_LOCK_UNLOCKED",
+            "EM_LOCK_LOCKED",
+            "EM_LOCK_CONTENDED"
+        ]
+    },
+    {
+        "file": "dynlink.h",
+        "structs": {
+            "dso": [
+              "flags",
+              "mem_allocated",
+              "mem_addr",
+              "mem_size",
+              "table_addr",
+              "table_size",
+              "file_data",
+              "file_data_size",
+              "name"
+            ]
+        }
+    }
+]

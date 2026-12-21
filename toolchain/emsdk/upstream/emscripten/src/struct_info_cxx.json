@@ -1,0 +1,48 @@
+[
+    {
+        "file": "cxa_exception.h",
+        "structs": {
+            "__cxxabiv1::__cxa_exception": [
+              "exceptionDestructor",
+              "exceptionType",
+              "caught",
+              "rethrown",
+              "adjustedPtr"
+            ]
+        }
+    },
+    // ===========================================
+    // WasmFS
+    // ===========================================
+    {
+        "file": "file.h",
+        "defines": [
+            "wasmfs::File::UnknownKind",
+            "wasmfs::File::DataFileKind",
+            "wasmfs::File::DirectoryKind",
+            "wasmfs::File::SymlinkKind"
+        ]
+    },
+    // Embind
+    {
+        "file": "emscripten/val.h",
+        "defines": [
+            "emscripten::internal::_EMVAL_UNDEFINED",
+            "emscripten::internal::_EMVAL_NULL",
+            "emscripten::internal::_EMVAL_TRUE",
+            "emscripten::internal::_EMVAL_FALSE",
+            "emscripten::internal::EM_INVOKER_KIND::FUNCTION",
+            "emscripten::internal::EM_INVOKER_KIND::METHOD",
+            "emscripten::internal::EM_INVOKER_KIND::CONSTRUCTOR",
+            "emscripten::internal::EM_INVOKER_KIND::CAST"
+        ]
+    },
+    {
+        "file": "emscripten/bind.h",
+        "defines": [
+            "emscripten::sharing_policy::NONE",
+            "emscripten::sharing_policy::INTRUSIVE",
+            "emscripten::sharing_policy::BY_EMVAL"
+        ]
+    }
+]

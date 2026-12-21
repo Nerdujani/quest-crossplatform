@@ -1,0 +1,10 @@
+{
+  "a.html": 444,
+  "a.html.gz": 315,
+  "a.js": 4395,
+  "a.js.gz": 2258,
+  "a.wasm": 8375,
+  "a.wasm.gz": 5710,
+  "total": 13214,
+  "total_gz": 8283
+}

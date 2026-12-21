@@ -1,0 +1,2383 @@
+[
+    // ===========================================
+    // libc
+    // ===========================================
+    {
+        "file": "dirent.h",
+        "defines": [
+            "DT_DIR",
+            "DT_CHR",
+            "DT_LNK",
+            "DT_REG"
+        ],
+        "structs": {
+            "dirent": [
+                "d_ino",
+                "d_off",
+                "d_reclen",
+                "d_type",
+                "d_name"
+            ]
+        }
+    },
+    {
+        "file": "sys/stat.h",
+        "defines": [
+            "S_IALLUGO",
+            "S_IWUSR",
+            "S_IWUGO",
+            "S_IRUGO",
+            "S_IRWXUGO",
+            "S_IXUGO",
+            "S_IFDIR",
+            "S_IFREG",
+            "S_IFMT",
+            "S_IFIFO",
+            "S_IFSOCK",
+            "S_IFBLK",
+            "S_IFLNK",
+            "S_IFCHR",
+            "S_IRUSR",
+            "S_IRGRP",
+            "S_IROTH",
+            "UTIME_OMIT",
+            "UTIME_NOW"
+        ],
+        "structs": {
+            "stat": [
+                "st_dev",
+                "st_mode",
+                "st_nlink",
+                "st_uid",
+                "st_gid",
+                "st_rdev",
+                "st_size",
+                "st_blksize",
+                "st_blocks",
+                {
+                    "st_atim": [
+                        "tv_sec",
+                        "tv_nsec"
+                    ]
+                },
+                {
+                    "st_mtim": [
+                        "tv_sec",
+                        "tv_nsec"
+                    ]
+                },
+                {
+                    "st_ctim": [
+                        "tv_sec",
+                        "tv_nsec"
+                    ]
+                },
+                "st_ino"
+            ]
+        }
+    },
+    {
+        "file": "sys/statfs.h",
+        "structs": {
+            "statfs": [
+                "f_bsize",
+                "f_frsize",
+                "f_blocks",
+                "f_bfree",
+                "f_bavail",
+                "f_files",
+                "f_ffree",
+                "f_fsid",
+                "f_flags",
+                "f_namelen"
+            ]
+        }
+    },
+    {
+        "file": "sys/utsname.h",
+        "structs": {
+            "utsname": [
+                "sysname",
+                "nodename",
+                "release",
+                "version",
+                "machine",
+                "domainname"
+            ]
+        }
+    },
+    {
+        "file": "fcntl.h",
+        "defines": [
+            "F_UNLCK",
+            "O_RDWR",
+            "S_IRWXO",
+            "F_SETLKW",
+            "F_GETLK",
+            "S_ISVTX",
+            "O_CLOEXEC",
+            "O_RDONLY",
+            "O_ACCMODE",
+            "F_DUPFD",
+            "F_SETLK",
+            "O_WRONLY",
+            "AT_EACCESS",
+            "AT_FDCWD",
+            "AT_SYMLINK_NOFOLLOW",
+            "AT_REMOVEDIR",
+            "AT_EMPTY_PATH",
+            "AT_NO_AUTOMOUNT",
+            "AT_SYMLINK_FOLLOW"
+        ],
+        "structs": {
+            "flock": [
+                "l_type"
+            ]
+        }
+    },
+    {
+        "file": "poll.h",
+        "defines": [
+            "POLLHUP",
+            "POLLERR",
+            "POLLRDNORM",
+            "POLLWRNORM",
+            "POLLIN",
+            "POLLOUT",
+            "POLLNVAL",
+            "POLLRDHUP"
+        ],
+        "structs": {
+            "pollfd": [
+                "fd",
+                "events",
+                "revents"
+            ]
+        }
+    },
+    {
+        "file": "sys/epoll.h",
+        "defines": [
+            "EPOLLIN",
+            "EPOLLOUT",
+            "EPOLLERR",
+            "EPOLLHUP",
+            "EPOLLRDNORM",
+            "EPOLLWRNORM",
+            "EPOLLET",
+            "EPOLLONESHOT",
+            "EPOLLEXCLUSIVE",
+            "EPOLL_CTL_ADD",
+            "EPOLL_CTL_DEL",
+            "EPOLL_CTL_MOD",
+            "EPOLL_CLOEXEC"
+        ],
+        "structs": {
+            "epoll_event": [
+                "events",
+                "data"
+            ]
+        }
+    },
+    {
+        "file": "time.h",
+        "defines": [
+            "CLOCK_REALTIME"
+        ],
+        "structs": {
+            "tm": [
+                "tm_sec",
+                "tm_min",
+                "tm_hour",
+                "tm_mday",
+                "tm_mon",
+                "tm_year",
+                "tm_wday",
+                "tm_yday",
+                "tm_isdst",
+                "tm_gmtoff"
+            ],
+            "timespec": [
+                "tv_sec",
+                "tv_nsec"
+            ]
+        }
+    },
+    {
+        "file": "netdb.h",
+        "defines": [
+            "AI_V4MAPPED",
+            "EAI_SERVICE",
+            "EAI_FAMILY",
+            "AI_ALL",
+            "AI_ADDRCONFIG",
+            "AI_NUMERICSERV",
+            "NI_NUMERICHOST",
+            "EAI_OVERFLOW",
+            "AI_NUMERICHOST",
+            "AI_CANONNAME",
+            "AI_PASSIVE",
+            "NI_NAMEREQD",
+            "EAI_NONAME",
+            "EAI_SOCKTYPE",
+            "EAI_BADFLAGS",
+            "EAI_AGAIN"
+        ],
+        "structs": {
+            "addrinfo": [
+                "ai_flags",
+                "ai_family",
+                "ai_socktype",
+                "ai_protocol",
+                "ai_addrlen",
+                "ai_addr",
+                "ai_canonname",
+                "ai_next"
+            ],
+            "protoent": [
+                "p_name",
+                "p_aliases",
+                "p_proto"
+            ],
+            "sockaddr_in": [
+                "sin_family",
+                "sin_port",
+                {
+                    "sin_addr": [
+                        "s_addr"
+                    ]
+                }
+            ],
+            "iovec": [
+                "iov_base",
+                "iov_len"
+            ],
+            "sockaddr_in6": [
+                "sin6_family",
+                "sin6_port",
+                {
+                    "sin6_addr": [
+                        {
+                            "__in6_union": [
+                                "__s6_addr",
+                                "__s6_addr16",
+                                "__s6_addr32"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "msghdr": [
+                "msg_name",
+                "msg_namelen",
+                "msg_iov",
+                "msg_iovlen",
+                "msg_control",
+                "msg_controllen",
+                "msg_flags"
+            ]
+        }
+    },
+    {
+         "file": "netinet/in.h",
+         "defines": [
+             "IPPROTO_IP",
+             "IPPROTO_IPV6",
+             "IPPROTO_UDP",
+             "IPPROTO_TCP",
+             "IP_TTL",
+             "IP_MULTICAST_TTL",
+             "IP_MULTICAST_LOOP",
+             "IP_ADD_MEMBERSHIP",
+             "IP_DROP_MEMBERSHIP",
+             "IPV6_MULTICAST_HOPS",
+             "IPV6_MULTICAST_LOOP",
+             "IPV6_JOIN_GROUP",
+             "IPV6_LEAVE_GROUP",
+             "IPV6_V6ONLY",
+             "INADDR_LOOPBACK"
+         ]
+    },
+    {
+         "file": "netinet/tcp.h",
+         "defines": [
+             "TCP_NODELAY",
+             "TCP_MAXSEG",
+             "TCP_KEEPIDLE",
+             "TCP_KEEPINTVL",
+             "TCP_KEEPCNT"
+         ]
+    },
+    {
+        "file": "bits/fcntl.h",
+        "defines": [
+            "O_CREAT",
+            "O_DSYNC",
+            "F_GETFD",
+            "F_SETFL",
+            "O_NOFOLLOW",
+            "O_APPEND",
+            "O_ASYNC",
+            "O_DIRECT",
+            "O_NOATIME",
+            "F_SETOWN",
+            "O_TRUNC",
+            "O_DIRECTORY",
+            "O_PATH",
+            "O_NONBLOCK",
+            "O_CLOEXEC",
+            "F_GETOWN",
+            "F_GETOWN_EX",
+            "F_SETFD",
+            "O_EXCL",
+            "F_GETFL",
+            "O_LARGEFILE",
+            "O_NOCTTY"
+        ]
+    },
+    {
+        "file": "signal.h",
+        "defines": [
+            "SIGALRM",
+            "SIGFPE",
+            "SIGHUP",
+            "SIGINT",
+            "SIGKILL",
+            "SIGQUIT",
+            "SIGTERM"
+        ]
+    },
+    {
+        "file": "sys/socket.h",
+        "defines": [
+            "SOCK_DGRAM",
+            "SOCK_STREAM",
+            "SOCK_CLOEXEC",
+            "SOCK_NONBLOCK",
+            "SHUT_RD",
+            "SHUT_WR",
+            "SHUT_RDWR",
+            "MSG_PEEK",
+            "AF_INET",
+            "AF_UNSPEC",
+            "AF_INET6",
+            "AF_UNIX",
+            "SOL_SOCKET",
+            "SO_REUSEADDR",
+            "SO_TYPE",
+            "SO_ERROR",
+            "SO_BROADCAST",
+            "SO_SNDBUF",
+            "SO_RCVBUF",
+            "SO_KEEPALIVE",
+            "SO_LINGER",
+            "SO_REUSEPORT",
+            "SO_RCVTIMEO",
+            "SO_SNDTIMEO",
+            "SO_ACCEPTCONN",
+            "SO_DOMAIN",
+            "SO_PROTOCOL"
+        ]
+    },
+    {
+        "file": "sys/time.h",
+        "structs": {
+            "timeval": [
+                "tv_sec",
+                "tv_usec"
+            ]
+        }
+    },
+    {
+        "file": "sys/un.h",
+        "structs": {
+            "sockaddr_un": [
+                "sun_family",
+                "sun_path"
+            ]
+        }
+    },
+    {
+        "file": "bits/ioctl.h",
+        "defines": [
+            "FIONBIO",
+            "FIONREAD",
+            "TCGETA",
+            "TCGETS",
+            "TCSETA",
+            "TCSETAW",
+            "TCSETAF",
+            "TCSETS",
+            "TCSETSW",
+            "TCSETSF",
+            "TIOCGPGRP",
+            "TIOCSPGRP",
+            "TIOCGWINSZ",
+            "TIOCSWINSZ",
+            "TCFLSH"
+        ]
+    },
+    {
+        "file": "unistd.h",
+        "defines": [
+            "R_OK",
+            "W_OK",
+            "X_OK"
+        ]
+    },
+    {
+        "file": "limits.h",
+        "defines": [
+            "TZNAME_MAX",
+            "SYMLOOP_MAX",
+            "PIPE_BUF",
+            "NAME_MAX",
+            "INT_MAX"
+        ]
+    },
+    {
+        "file": "float.h",
+        "defines": [
+            ["e", "FLT_MAX"]
+        ]
+    },
+    {
+        "file": "bits/errno.h",
+        "defines": [
+            "ETXTBSY",
+            "ETOOMANYREFS",
+            "ENAMETOOLONG",
+            "ENOPKG",
+            "EL3HLT",
+            "EINPROGRESS",
+            "ENOTSOCK",
+            "ENOTSUP",
+            "EFBIG",
+            "ENOLINK",
+            "EL3RST",
+            "ENOTUNIQ",
+            "ELNRNG",
+            "ENOANO",
+            "ENOPROTOOPT",
+            "E2BIG",
+            "EHOSTDOWN",
+            "EBFONT",
+            "ENOTEMPTY",
+            "EBUSY",
+            "EADDRINUSE",
+            "ELIBACC",
+            "EDQUOT",
+            "ENOENT",
+            "ECOMM",
+            "EXFULL",
+            "ENOTDIR",
+            "ENETRESET",
+            "EAFNOSUPPORT",
+            "EINVAL",
+            "ENODEV",
+            "ENOCSI",
+            "EPROTONOSUPPORT",
+            "ETIME",
+            "ENOTTY",
+            "EAGAIN",
+            "EMSGSIZE",
+            "ELIBEXEC",
+            "EMLINK",
+            "ECANCELED",
+            "EDESTADDRREQ",
+            "EADDRNOTAVAIL",
+            "EPERM",
+            "EPROTOTYPE",
+            "ENOMEDIUM",
+            "ELOOP",
+            "EREMOTE",
+            "ELIBMAX",
+            "EMULTIHOP",
+            "ECONNABORTED",
+            "EFAULT",
+            "EBADMSG",
+            "EDOM",
+            "EILSEQ",
+            "EPFNOSUPPORT",
+            "ENONET",
+            "ECHRNG",
+            "ESRCH",
+            "EHOSTUNREACH",
+            "EL2HLT",
+            "EL2NSYNC",
+            "ENOMSG",
+            "EISDIR",
+            "EDEADLOCK",
+            "ECONNRESET",
+            "ESTRPIPE",
+            "ESHUTDOWN",
+            "EDEADLK",
+            "EBADRQC",
+            "EUNATCH",
+            "ECHILD",
+            "ETIMEDOUT",
+            "EALREADY",
+            "ENXIO",
+            "EMFILE",
+            "ENFILE",
+            "EREMCHG",
+            "ENOMEM",
+            "ENOSR",
+            "EOWNERDEAD",
+            "ELIBSCN",
+            "EPIPE",
+            "EBADSLT",
+            "ENOSTR",
+            "EIO",
+            "EWOULDBLOCK",
+            "EBADE",
+            "ENODATA",
+            "ESOCKTNOSUPPORT",
+            "ENOLCK",
+            "EPROTO",
+            "ESRMNT",
+            "EXDEV",
+            "ENOSPC",
+            "ELIBBAD",
+            "ERANGE",
+            "ESTALE",
+            "ENOTRECOVERABLE",
+            "ENOBUFS",
+            "EIDRM",
+            "EINTR",
+            "EADV",
+            "ENOSYS",
+            "EUSERS",
+            "EOPNOTSUPP",
+            "ENOTCONN",
+            "ENETUNREACH",
+            "ESPIPE",
+            "EROFS",
+            "ECONNREFUSED",
+            "ENETDOWN",
+            "ENOEXEC",
+            "EBADF",
+            "EDOTDOT",
+            "EBADFD",
+            "EBADR",
+            "EISCONN",
+            "ENOTBLK",
+            "EOVERFLOW",
+            "EACCES",
+            "EEXIST"
+        ]
+    },
+    {
+        "file": "stdio.h",
+        "defines": [
+            "SEEK_END",
+            "SEEK_CUR",
+            "SEEK_SET"
+        ]
+    },
+    {
+        "file": "sys/mman.h",
+        "defines": [
+            "MAP_PRIVATE",
+            "PROT_WRITE"
+        ]
+    },
+    {
+        "file": "dlfcn.h",
+        "defines": [
+            "RTLD_DEFAULT",
+            "RTLD_GLOBAL",
+            "RTLD_NODELETE"
+        ]
+    },
+    {
+        "file": "termios.h",
+        "defines": [
+            "NCCS",
+            "ICRNL",
+            "IXON",
+            "IMAXBEL",
+            "IUTF8",
+            "OPOST",
+            "ONLCR",
+            "B38400",
+            "CSIZE",
+            "CREAD",
+            "ISIG",
+            "ICANON",
+            "ECHO",
+            "ECHOE",
+            "ECHOK",
+            "ECHOCTL",
+            "ECHOKE",
+            "IEXTEN"
+        ],
+        "structs": {
+            "termios": [
+                "c_iflag",
+                "c_oflag",
+                "c_cflag",
+                "c_lflag",
+                "c_cc"
+            ]
+        }
+    },
+    // ===========================================
+    // SDL
+    // ===========================================
+    {
+        "file": "SDL/SDL.h",
+        "defines": [
+          "SDL_INIT_JOYSTICK"
+        ]
+    },
+    {
+        "file": "SDL/SDL_compat.h",
+        "structs": {
+            "SDL_VideoInfo": [
+                "current_w",
+                "current_h"
+            ]
+        },
+        "defines": [
+          "SDL_APPMOUSEFOCUS",
+          "SDL_APPINPUTFOCUS",
+          "SDL_APPACTIVE",
+          "SDL_VIDEORESIZE",
+          "SDL_SRCALPHA",
+          "SDL_HWPALETTE",
+          "SDL_HWSURFACE",
+          "SDL_OPENGL",
+          "SDL_BUTTON_WHEELUP",
+          "SDL_BUTTON_WHEELDOWN",
+          "SDL_FULLSCREEN"
+        ]
+    },
+    {
+        "file": "SDL/SDL_rect.h",
+        "structs": {
+            "SDL_Rect": [
+                "x",
+                "y",
+                "w",
+                "h"
+            ]
+        }
+    },
+    {
+        "file": "SDL/SDL_keyboard.h",
+        "structs": {
+            "SDL_Keysym": [
+                "scancode",
+                "sym",
+                "mod",
+                "unicode"
+            ]
+        }
+    },
+    {
+        "file": "SDL/SDL_pixels.h",
+        "defines": [
+          "SDL_ALPHA_OPAQUE",
+          "SDL_PIXELFORMAT_RGBA8888"
+        ],
+        "structs": {
+            "SDL_PixelFormat": [
+                "format",
+                "palette",
+                "BitsPerPixel",
+                "BytesPerPixel",
+                "Rmask",
+                "Gmask",
+                "Bmask",
+                "Amask"
+            ]
+        }
+    },
+    {
+        "file": "SDL/SDL_surface.h",
+        "structs": {
+            "SDL_Surface": [
+                "flags",
+                "format",
+                "w",
+                "h",
+                "pitch",
+                "pixels",
+                "clip_rect",
+                "refcount"
+            ]
+        }
+    },
+    {
+        "file": "SDL/SDL_events.h",
+        "structs": {
+            "SDL_WindowEvent": [
+                "type",
+                "windowID",
+                "event"
+            ],
+            "SDL_KeyboardEvent": [
+                "type",
+                "state",
+                "repeat",
+                "keysym"
+            ],
+            "SDL_TextInputEvent": [
+                "type",
+                "text"
+            ],
+            "SDL_MouseMotionEvent": [
+                "type",
+                "timestamp",
+                "windowID",
+                "which",
+                "state",
+                "x",
+                "y",
+                "xrel",
+                "yrel"
+            ],
+            "SDL_MouseButtonEvent": [
+                "type",
+                "timestamp",
+                "windowID",
+                "which",
+                "button",
+                "state",
+                "x",
+                "y"
+            ],
+            "SDL_MouseWheelEvent": [
+                "type",
+                "x",
+                "y"
+            ],
+            "SDL_JoyAxisEvent": [
+                "type",
+                "which",
+                "axis",
+                "value"
+            ],
+            "SDL_JoyButtonEvent": [
+                "type",
+                "which",
+                "button",
+                "state"
+            ],
+            "SDL_TouchFingerEvent": [
+                "type",
+                "timestamp",
+                "touchId",
+                "fingerId",
+                "x",
+                "y",
+                "dx",
+                "dy",
+                "pressure"
+            ],
+            "SDL_ResizeEvent": [
+                "w",
+                "h"
+            ]
+        },
+        "defines": [
+          "SDL_VIDEORESIZE",
+          "SDL_WINDOWEVENT",
+          "SDL_MOUSEBUTTONDOWN",
+          "SDL_MOUSEBUTTONUP",
+          "SDL_MOUSEMOTION",
+          "SDL_MOUSEWHEEL",
+          "SDL_FINGERDOWN",
+          "SDL_FINGERUP",
+          "SDL_FINGERMOTION",
+          "SDL_QUIT",
+          "SDL_JOYBUTTONUP",
+          "SDL_JOYBUTTONDOWN",
+          "SDL_JOYAXISMOTION",
+          "SDL_TEXTINPUT",
+          "SDL_KEYUP",
+          "SDL_KEYDOWN",
+          "SDL_DISABLE",
+          "SDL_ENABLE",
+          "SDL_QUERY",
+          "SDL_GETEVENT",
+          "SDL_PRESSED",
+          "SDL_RELEASED"
+        ]
+    },
+    {
+        "file": "SDL/SDL_touch.h",
+        "defines": ["SDL_TOUCH_MOUSEID"]
+    },
+    {
+        "file": "SDL/SDL_audio.h",
+        "defines": [
+            "AUDIO_U8",
+            "AUDIO_F32",
+            "AUDIO_S16LSB"
+        ],
+        "structs": {
+            "SDL_AudioSpec": [
+                "freq",
+                "format",
+                "channels",
+                "silence",
+                "samples",
+                "callback",
+                "userdata"
+            ]
+        }
+    },
+    {
+        "file": "SDL/SDL_version.h",
+        "defines": [
+          "SDL_MAJOR_VERSION",
+          "SDL_MINOR_VERSION",
+          "SDL_PATCHLEVEL"
+        ],
+        "structs": {
+            "SDL_version": [
+                "major",
+                "minor",
+                "patch"
+            ]
+        }
+    },
+    {
+        "file": "SDL/SDL_stdinc.h",
+        "defines": [
+          "SDL_FALSE",
+          "SDL_TRUE"
+        ]
+    },
+    {
+        "file": "SDL/SDL_rwops.h",
+        "structs": {
+            "SDL_RWops": [
+                "type",
+                {
+                  "hidden": [
+                    {
+                      "mem": [
+                         "base",
+                         "stop"
+                      ]
+                    },
+                    {
+                      "stdio": [
+                         "fp"
+                      ]
+                    }
+                  ]
+                }
+            ]
+        }
+    },
+    {
+        "file": "SDL/SDL_keycode.h",
+        "defines": [
+          "KMOD_LCTRL",
+          "KMOD_RCTRL",
+          "KMOD_LALT",
+          "KMOD_RALT",
+          "KMOD_LSHIFT",
+          "KMOD_RSHIFT",
+          "SDLK_SCANCODE_MASK",
+          "SDLK_BACKSPACE",
+          "SDLK_TAB",
+          "SDLK_RETURN",
+          "SDLK_ESCAPE",
+          "SDLK_SPACE",
+          "SDLK_EXCLAIM",
+          "SDLK_QUOTEDBL",
+          "SDLK_HASH",
+          "SDLK_PERCENT",
+          "SDLK_DOLLAR",
+          "SDLK_AMPERSAND",
+          "SDLK_QUOTE",
+          "SDLK_LEFTPAREN",
+          "SDLK_RIGHTPAREN",
+          "SDLK_ASTERISK",
+          "SDLK_PLUS",
+          "SDLK_COMMA",
+          "SDLK_MINUS",
+          "SDLK_PERIOD",
+          "SDLK_SLASH",
+          "SDLK_0",
+          "SDLK_1",
+          "SDLK_2",
+          "SDLK_3",
+          "SDLK_4",
+          "SDLK_5",
+          "SDLK_6",
+          "SDLK_7",
+          "SDLK_8",
+          "SDLK_9",
+          "SDLK_COLON",
+          "SDLK_SEMICOLON",
+          "SDLK_EQUALS",
+          "SDLK_LEFTBRACKET",
+          "SDLK_BACKSLASH",
+          "SDLK_RIGHTBRACKET",
+          "SDLK_CARET",
+          "SDLK_UNDERSCORE",
+          "SDLK_BACKQUOTE",
+          "SDLK_a",
+          "SDLK_b",
+          "SDLK_c",
+          "SDLK_d",
+          "SDLK_e",
+          "SDLK_f",
+          "SDLK_g",
+          "SDLK_h",
+          "SDLK_i",
+          "SDLK_j",
+          "SDLK_k",
+          "SDLK_l",
+          "SDLK_m",
+          "SDLK_n",
+          "SDLK_o",
+          "SDLK_p",
+          "SDLK_q",
+          "SDLK_r",
+          "SDLK_s",
+          "SDLK_t",
+          "SDLK_u",
+          "SDLK_v",
+          "SDLK_w",
+          "SDLK_x",
+          "SDLK_y",
+          "SDLK_z",
+          "SDLK_CAPSLOCK",
+          "SDLK_F1",
+          "SDLK_F2",
+          "SDLK_F3",
+          "SDLK_F4",
+          "SDLK_F5",
+          "SDLK_F6",
+          "SDLK_F7",
+          "SDLK_F8",
+          "SDLK_F9",
+          "SDLK_F10",
+          "SDLK_F11",
+          "SDLK_F12",
+          "SDLK_INSERT",
+          "SDLK_HOME",
+          "SDLK_PAGEUP",
+          "SDLK_DELETE",
+          "SDLK_END",
+          "SDLK_PAGEDOWN",
+          "SDLK_RIGHT",
+          "SDLK_LEFT",
+          "SDLK_DOWN",
+          "SDLK_UP",
+          "SDLK_NUMLOCKCLEAR",
+          "SDLK_KP_DIVIDE",
+          "SDLK_KP_MULTIPLY",
+          "SDLK_KP_MINUS",
+          "SDLK_KP_PLUS",
+          "SDLK_KP_0",
+          "SDLK_KP_1",
+          "SDLK_KP_2",
+          "SDLK_KP_3",
+          "SDLK_KP_4",
+          "SDLK_KP_5",
+          "SDLK_KP_6",
+          "SDLK_KP_7",
+          "SDLK_KP_8",
+          "SDLK_KP_9",
+          "SDLK_KP_PERIOD",
+          "SDLK_APPLICATION",
+          "SDLK_F13",
+          "SDLK_F14",
+          "SDLK_F15",
+          "SDLK_F16",
+          "SDLK_F17",
+          "SDLK_F18",
+          "SDLK_F19",
+          "SDLK_F20",
+          "SDLK_F21",
+          "SDLK_F22",
+          "SDLK_F23",
+          "SDLK_F24",
+          "SDLK_LCTRL",
+          "SDLK_LSHIFT",
+          "SDLK_LALT",
+          "SDLK_LGUI",
+          "SDLK_RCTRL",
+          "SDLK_RSHIFT",
+          "SDLK_RALT"
+        ]
+    },
+    {
+        "file": "SDL/SDL_scancode.h",
+        "defines": [
+          "SDL_SCANCODE_A",
+          "SDL_SCANCODE_B",
+          "SDL_SCANCODE_C",
+          "SDL_SCANCODE_D",
+          "SDL_SCANCODE_E",
+          "SDL_SCANCODE_F",
+          "SDL_SCANCODE_G",
+          "SDL_SCANCODE_H",
+          "SDL_SCANCODE_I",
+          "SDL_SCANCODE_J",
+          "SDL_SCANCODE_K",
+          "SDL_SCANCODE_L",
+          "SDL_SCANCODE_M",
+          "SDL_SCANCODE_N",
+          "SDL_SCANCODE_O",
+          "SDL_SCANCODE_P",
+          "SDL_SCANCODE_Q",
+          "SDL_SCANCODE_R",
+          "SDL_SCANCODE_S",
+          "SDL_SCANCODE_T",
+          "SDL_SCANCODE_U",
+          "SDL_SCANCODE_V",
+          "SDL_SCANCODE_W",
+          "SDL_SCANCODE_X",
+          "SDL_SCANCODE_Y",
+          "SDL_SCANCODE_Z",
+          "SDL_SCANCODE_1",
+          "SDL_SCANCODE_2",
+          "SDL_SCANCODE_3",
+          "SDL_SCANCODE_4",
+          "SDL_SCANCODE_5",
+          "SDL_SCANCODE_6",
+          "SDL_SCANCODE_7",
+          "SDL_SCANCODE_8",
+          "SDL_SCANCODE_9",
+          "SDL_SCANCODE_0",
+          "SDL_SCANCODE_RETURN",
+          "SDL_SCANCODE_ESCAPE",
+          "SDL_SCANCODE_BACKSPACE",
+          "SDL_SCANCODE_TAB",
+          "SDL_SCANCODE_SPACE",
+          "SDL_SCANCODE_EQUALS",
+          "SDL_SCANCODE_LEFTBRACKET",
+          "SDL_SCANCODE_RIGHTBRACKET",
+          "SDL_SCANCODE_BACKSLASH",
+          "SDL_SCANCODE_SEMICOLON",
+          "SDL_SCANCODE_APOSTROPHE",
+          "SDL_SCANCODE_GRAVE",
+          "SDL_SCANCODE_COMMA",
+          "SDL_SCANCODE_PERIOD",
+          "SDL_SCANCODE_SLASH",
+          "SDL_SCANCODE_PRINTSCREEN",
+          "SDL_SCANCODE_DELETE",
+          "SDL_SCANCODE_KP_COLON",
+          "SDL_SCANCODE_KP_HASH",
+          "SDL_SCANCODE_LCTRL",
+          "SDL_SCANCODE_LALT"
+        ]
+    },
+    {
+        "file": "SDL/SDL_mixer.h",
+        "defines": [
+          "MIX_INIT_OGG",
+          "MIX_DEFAULT_FREQUENCY",
+          "MIX_DEFAULT_CHANNELS",
+          "MIX_MAX_VOLUME",
+          "MIX_NO_FADING"
+        ]
+    },
+    {
+        "file": "SDL/SDL_video.h",
+        "defines": [
+          "SDL_WINDOW_FULLSCREEN",
+          "SDL_GL_RED_SIZE",
+          "SDL_GL_GREEN_SIZE",
+          "SDL_GL_BLUE_SIZE",
+          "SDL_GL_ALPHA_SIZE",
+          "SDL_GL_BUFFER_SIZE",
+          "SDL_GL_DOUBLEBUFFER",
+          "SDL_GL_DEPTH_SIZE",
+          "SDL_GL_STENCIL_SIZE",
+          "SDL_GL_ACCUM_RED_SIZE",
+          "SDL_GL_ACCUM_GREEN_SIZE",
+          "SDL_GL_ACCUM_BLUE_SIZE",
+          "SDL_GL_ACCUM_ALPHA_SIZE",
+          "SDL_GL_STEREO",
+          "SDL_GL_MULTISAMPLEBUFFERS",
+          "SDL_GL_MULTISAMPLESAMPLES",
+          "SDL_GL_ACCELERATED_VISUAL",
+          "SDL_GL_RETAINED_BACKING",
+          "SDL_GL_CONTEXT_MAJOR_VERSION",
+          "SDL_GL_CONTEXT_MINOR_VERSION",
+          "SDL_WINDOWEVENT_HIDDEN",
+          "SDL_WINDOWEVENT_SHOWN",
+          "SDL_WINDOWEVENT_FOCUS_LOST",
+          "SDL_WINDOWEVENT_FOCUS_GAINED"
+        ]
+    },
+    {
+        "file": "uuid/uuid.h",
+        "defines": [
+            "UUID_VARIANT_DCE",
+            "UUID_TYPE_DCE_RANDOM"
+        ]
+    },
+    // ===========================================
+    // emscripten html5 library
+    // ===========================================
+    {
+        "file": "emscripten/html5.h",
+        "defines": [
+            "EMSCRIPTEN_EVENT_KEYPRESS",
+            "EMSCRIPTEN_EVENT_KEYDOWN",
+            "EMSCRIPTEN_EVENT_KEYUP",
+            "EMSCRIPTEN_EVENT_CLICK",
+            "EMSCRIPTEN_EVENT_MOUSEDOWN",
+            "EMSCRIPTEN_EVENT_MOUSEUP",
+            "EMSCRIPTEN_EVENT_DBLCLICK",
+            "EMSCRIPTEN_EVENT_MOUSEMOVE",
+            "EMSCRIPTEN_EVENT_WHEEL",
+            "EMSCRIPTEN_EVENT_RESIZE",
+            "EMSCRIPTEN_EVENT_SCROLL",
+            "EMSCRIPTEN_EVENT_BLUR",
+            "EMSCRIPTEN_EVENT_FOCUS",
+            "EMSCRIPTEN_EVENT_FOCUSIN",
+            "EMSCRIPTEN_EVENT_FOCUSOUT",
+            "EMSCRIPTEN_EVENT_DEVICEORIENTATION",
+            "EMSCRIPTEN_EVENT_DEVICEMOTION",
+            "EMSCRIPTEN_EVENT_ORIENTATIONCHANGE",
+            "EMSCRIPTEN_EVENT_FULLSCREENCHANGE",
+            "EMSCRIPTEN_EVENT_POINTERLOCKCHANGE",
+            "EMSCRIPTEN_EVENT_VISIBILITYCHANGE",
+            "EMSCRIPTEN_EVENT_TOUCHSTART",
+            "EMSCRIPTEN_EVENT_TOUCHEND",
+            "EMSCRIPTEN_EVENT_TOUCHMOVE",
+            "EMSCRIPTEN_EVENT_TOUCHCANCEL",
+            "EMSCRIPTEN_EVENT_GAMEPADCONNECTED",
+            "EMSCRIPTEN_EVENT_GAMEPADDISCONNECTED",
+            "EMSCRIPTEN_EVENT_BEFOREUNLOAD",
+            "EMSCRIPTEN_EVENT_BATTERYCHARGINGCHANGE",
+            "EMSCRIPTEN_EVENT_BATTERYLEVELCHANGE",
+            "EMSCRIPTEN_EVENT_WEBGLCONTEXTLOST",
+            "EMSCRIPTEN_EVENT_WEBGLCONTEXTRESTORED",
+            "EMSCRIPTEN_EVENT_MOUSEENTER",
+            "EMSCRIPTEN_EVENT_MOUSELEAVE",
+            "EMSCRIPTEN_EVENT_MOUSEOVER",
+            "EMSCRIPTEN_EVENT_MOUSEOUT",
+            "EMSCRIPTEN_EVENT_CANVASRESIZED",
+            "EMSCRIPTEN_EVENT_POINTERLOCKERROR",
+            "EMSCRIPTEN_EVENT_CONTEXTMENU",
+
+            "EMSCRIPTEN_RESULT_SUCCESS",
+            "EMSCRIPTEN_RESULT_DEFERRED",
+            "EMSCRIPTEN_RESULT_FAILED_NOT_DEFERRED",
+            "EMSCRIPTEN_RESULT_INVALID_TARGET",
+            "EMSCRIPTEN_RESULT_UNKNOWN_TARGET",
+            "EMSCRIPTEN_RESULT_INVALID_PARAM",
+            "EMSCRIPTEN_RESULT_NOT_SUPPORTED",
+            "EMSCRIPTEN_RESULT_FAILED",
+            "EMSCRIPTEN_RESULT_NO_DATA",
+
+            "EMSCRIPTEN_EVENT_TARGET_DOCUMENT",
+            "EMSCRIPTEN_EVENT_TARGET_WINDOW",
+
+            "EMSCRIPTEN_FULLSCREEN_SCALE_DEFAULT",
+            "EMSCRIPTEN_FULLSCREEN_SCALE_ASPECT",
+            "EMSCRIPTEN_FULLSCREEN_SCALE_CENTER",
+            "EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_NONE",
+            "EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_HIDEF",
+            "EMSCRIPTEN_FULLSCREEN_FILTERING_DEFAULT",
+            "EMSCRIPTEN_FULLSCREEN_FILTERING_NEAREST",
+
+            "EM_HTML5_SHORT_STRING_LEN_BYTES",
+            "EM_HTML5_MEDIUM_STRING_LEN_BYTES",
+            "EM_HTML5_LONG_STRING_LEN_BYTES",
+
+            "EMSCRIPTEN_WEBGL_CONTEXT_PROXY_FALLBACK",
+            "EMSCRIPTEN_WEBGL_CONTEXT_PROXY_ALWAYS",
+
+            "EM_CALLBACK_THREAD_CONTEXT_MAIN_RUNTIME_THREAD",
+            "EM_CALLBACK_THREAD_CONTEXT_CALLING_THREAD",
+
+            "EMSCRIPTEN_DEVICE_MOTION_EVENT_SUPPORTS_ACCELERATION",
+            "EMSCRIPTEN_DEVICE_MOTION_EVENT_SUPPORTS_ACCELERATION_INCLUDING_GRAVITY",
+            "EMSCRIPTEN_DEVICE_MOTION_EVENT_SUPPORTS_ROTATION_RATE",
+
+            "EMSCRIPTEN_ORIENTATION_UNSUPPORTED",
+            "EMSCRIPTEN_ORIENTATION_PORTRAIT_PRIMARY",
+            "EMSCRIPTEN_ORIENTATION_PORTRAIT_SECONDARY",
+            "EMSCRIPTEN_ORIENTATION_LANDSCAPE_PRIMARY",
+            "EMSCRIPTEN_ORIENTATION_LANDSCAPE_SECONDARY"
+        ],
+        "structs": {
+            "EmscriptenKeyboardEvent": [
+              "timestamp",
+              "key",
+              "code",
+              "location",
+              "ctrlKey",
+              "shiftKey",
+              "altKey",
+              "metaKey",
+              "repeat",
+              "locale",
+              "charValue",
+              "charCode",
+              "keyCode",
+              "which"
+            ],
+            "EmscriptenMouseEvent": [
+              "timestamp",
+              "screenX",
+              "screenY",
+              "clientX",
+              "clientY",
+              "ctrlKey",
+              "shiftKey",
+              "altKey",
+              "metaKey",
+              "button",
+              "buttons",
+              "movementX",
+              "movementY",
+              "targetX",
+              "targetY",
+              "canvasX",
+              "canvasY"
+            ],
+            "EmscriptenWheelEvent": [
+              "deltaX",
+              "deltaY",
+              "deltaZ",
+              "deltaMode"
+            ],
+            "EmscriptenUiEvent": [
+              "detail",
+              "documentBodyClientWidth",
+              "documentBodyClientHeight",
+              "windowInnerWidth",
+              "windowInnerHeight",
+              "windowOuterWidth",
+              "windowOuterHeight",
+              "scrollTop",
+              "scrollLeft"
+            ],
+            "EmscriptenFocusEvent": [
+              "nodeName",
+              "id"
+            ],
+            "EmscriptenDeviceOrientationEvent": [
+              "alpha",
+              "beta",
+              "gamma",
+              "absolute"
+            ],
+            "EmscriptenDeviceMotionEvent": [
+              "accelerationX",
+              "accelerationY",
+              "accelerationZ",
+              "accelerationIncludingGravityX",
+              "accelerationIncludingGravityY",
+              "accelerationIncludingGravityZ",
+              "rotationRateAlpha",
+              "rotationRateBeta",
+              "rotationRateGamma",
+              "supportedFields"
+            ],
+            "EmscriptenOrientationChangeEvent": [
+              "orientationIndex",
+              "orientationAngle"
+            ],
+            "EmscriptenFullscreenChangeEvent": [
+              "isFullscreen",
+              "fullscreenEnabled",
+              "nodeName",
+              "id",
+              "elementWidth",
+              "elementHeight",
+              "screenWidth",
+              "screenHeight"
+            ],
+            "EmscriptenPointerlockChangeEvent": [
+              "isActive",
+              "nodeName",
+              "id"
+            ],
+            "EmscriptenVisibilityChangeEvent": [
+              "hidden",
+              "visibilityState"
+            ],
+            "EmscriptenTouchPoint": [
+              "identifier",
+              "screenX",
+              "screenY",
+              "clientX",
+              "clientY",
+              "pageX",
+              "pageY",
+              "isChanged",
+              "onTarget",
+              "targetX",
+              "targetY",
+              "canvasX",
+              "canvasY"
+            ],
+            "EmscriptenTouchEvent": [
+              "timestamp",
+              "numTouches",
+              "ctrlKey",
+              "shiftKey",
+              "altKey",
+              "metaKey",
+              "touches"
+            ],
+            "EmscriptenGamepadEvent": [
+              "timestamp",
+              "axis",
+              "analogButton",
+              "digitalButton",
+              "connected",
+              "index",
+              "numAxes",
+              "numButtons",
+              "id",
+              "mapping"
+            ],
+            "EmscriptenBatteryEvent": [
+              "chargingTime",
+              "dischargingTime",
+              "level",
+              "charging"
+            ],
+            "EmscriptenWebGLContextAttributes": [
+              "alpha",
+              "depth",
+              "stencil",
+              "antialias",
+              "premultipliedAlpha",
+              "preserveDrawingBuffer",
+              "powerPreference",
+              "failIfMajorPerformanceCaveat",
+              "majorVersion",
+              "minorVersion",
+              "enableExtensionsByDefault",
+              "explicitSwapControl",
+              "proxyContextToMainThread",
+              "renderViaOffscreenBackBuffer",
+              "desynchronized"
+            ],
+            "EmscriptenFullscreenStrategy": [
+              "scaleMode",
+              "canvasResolutionScaleMode",
+              "filteringMode",
+              "canvasResizedCallback",
+              "canvasResizedCallbackUserData",
+              "canvasResizedCallbackTargetThread"
+            ]
+        }
+    },
+    {
+        "file": "emscripten/threading.h",
+        "defines": [
+            "EM_FUNC_SIG_PARAM_I",
+            "EM_FUNC_SIG_PARAM_J",
+            "EM_FUNC_SIG_PARAM_F",
+            "EM_FUNC_SIG_PARAM_B",
+            "EM_FUNC_SIG_PARAM_F2I"
+        ]
+    },
+    {
+        "file": "emscripten/wasm_worker.h",
+        "defines": [
+            "ATOMICS_WAIT_OK",
+            "ATOMICS_WAIT_NOT_EQUAL",
+            "ATOMICS_WAIT_TIMED_OUT"
+        ]
+    },
+    {
+        "file": "emscripten/emscripten.h",
+        "defines": [
+            "EM_LOG_CONSOLE",
+            "EM_LOG_WARN",
+            "EM_LOG_ERROR",
+            "EM_LOG_C_STACK",
+            "EM_LOG_JS_STACK",
+            "EM_LOG_NO_PATHS",
+            "EM_LOG_DEBUG",
+            "EM_LOG_INFO",
+            "EM_TIMING_SETTIMEOUT",
+            "EM_TIMING_RAF",
+            "EM_TIMING_SETIMMEDIATE"
+        ]
+    },
+    {
+        "file": "wasi/api.h",
+        "structs": {
+            "__wasi_fdstat_t": [
+                "fs_filetype",
+                "fs_flags",
+                "fs_rights_base",
+                "fs_rights_inheriting"
+            ],
+            "__wasi_prestat_t": [
+               "pr_type",
+               "u"
+            ],
+            "__wasi_prestat_dir_t": [
+               "pr_name_len"
+            ],
+            "__wasi_filestat_t": [
+               "dev",
+               "ino",
+               "filetype",
+               "nlink",
+               "size",
+               "atim",
+               "mtim",
+               "ctim"
+            ]
+        },
+        "defines": [
+            "__WASI_FILETYPE_CHARACTER_DEVICE",
+            "__WASI_FILETYPE_DIRECTORY",
+            "__WASI_FILETYPE_REGULAR_FILE",
+            "__WASI_FILETYPE_SYMBOLIC_LINK",
+            "__WASI_CLOCKID_REALTIME",
+            "__WASI_CLOCKID_MONOTONIC",
+            "__WASI_CLOCKID_PROCESS_CPUTIME_ID",
+            "__WASI_CLOCKID_THREAD_CPUTIME_ID",
+            "__WASI_FDFLAGS_APPEND",
+            "__WASI_FDFLAGS_DSYNC",
+            "__WASI_FDFLAGS_NONBLOCK",
+            "__WASI_FDFLAGS_RSYNC",
+            "__WASI_FDFLAGS_SYNC",
+            "__WASI_OFLAGS_CREAT",
+            "__WASI_OFLAGS_DIRECTORY",
+            "__WASI_OFLAGS_EXCL",
+            "__WASI_OFLAGS_TRUNC",
+            "__WASI_RIGHTS_FD_DATASYNC",
+            "__WASI_RIGHTS_FD_READ",
+            "__WASI_RIGHTS_FD_SEEK",
+            "__WASI_RIGHTS_FD_FDSTAT_SET_FLAGS",
+            "__WASI_RIGHTS_FD_SYNC",
+            "__WASI_RIGHTS_FD_TELL",
+            "__WASI_RIGHTS_FD_WRITE",
+            "__WASI_RIGHTS_FD_ADVISE",
+            "__WASI_RIGHTS_FD_ALLOCATE",
+            "__WASI_RIGHTS_PATH_CREATE_DIRECTORY",
+            "__WASI_RIGHTS_PATH_CREATE_FILE",
+            "__WASI_RIGHTS_PATH_LINK_SOURCE",
+            "__WASI_RIGHTS_PATH_LINK_TARGET",
+            "__WASI_RIGHTS_PATH_OPEN",
+            "__WASI_RIGHTS_FD_READDIR",
+            "__WASI_RIGHTS_PATH_READLINK",
+            "__WASI_RIGHTS_PATH_RENAME_SOURCE",
+            "__WASI_RIGHTS_PATH_RENAME_TARGET",
+            "__WASI_RIGHTS_PATH_FILESTAT_GET",
+            "__WASI_RIGHTS_PATH_FILESTAT_SET_SIZE",
+            "__WASI_RIGHTS_PATH_FILESTAT_SET_TIMES",
+            "__WASI_RIGHTS_FD_FILESTAT_GET",
+            "__WASI_RIGHTS_FD_FILESTAT_SET_SIZE",
+            "__WASI_RIGHTS_FD_FILESTAT_SET_TIMES",
+            "__WASI_RIGHTS_PATH_SYMLINK",
+            "__WASI_RIGHTS_PATH_REMOVE_DIRECTORY",
+            "__WASI_RIGHTS_PATH_UNLINK_FILE",
+            "__WASI_RIGHTS_POLL_FD_READWRITE",
+            "__WASI_RIGHTS_SOCK_SHUTDOWN",
+            "__WASI_PREOPENTYPE_DIR"
+        ]
+    },
+    {
+        "file": "emscripten/fetch.h",
+        "structs": {
+            "emscripten_fetch_attr_t": [
+                "requestMethod",
+                "onsuccess",
+                "onerror",
+                "onprogress",
+                "onreadystatechange",
+                "attributes",
+                "timeoutMSecs",
+                "withCredentials",
+                "destinationPath",
+                "userName",
+                "password",
+                "requestHeaders",
+                "overriddenMimeType",
+                "requestData",
+                "requestDataSize"
+            ],
+            "emscripten_fetch_t": [
+                "id",
+                "url",
+                "data",
+                "numBytes",
+                "dataOffset",
+                "totalBytes",
+                "readyState",
+                "status",
+                "statusText",
+                "__attributes",
+                "responseUrl"
+            ]
+        },
+        "defines": [
+            "EMSCRIPTEN_FETCH_LOAD_TO_MEMORY",
+            "EMSCRIPTEN_FETCH_STREAM_DATA",
+            "EMSCRIPTEN_FETCH_PERSIST_FILE",
+            "EMSCRIPTEN_FETCH_REPLACE",
+            "EMSCRIPTEN_FETCH_NO_DOWNLOAD",
+            "EMSCRIPTEN_FETCH_SYNCHRONOUS"
+        ]
+    },
+    {
+        "file": "emscripten/fiber.h",
+        "structs": {
+            "asyncify_data_s": [
+                "stack_ptr",
+                "stack_limit",
+                "rewind_id"
+            ],
+            "emscripten_fiber_s": [
+                "stack_base",
+                "stack_limit",
+                "stack_ptr",
+                "entry",
+                "user_data",
+                "asyncify_data"
+            ]
+        }
+    },
+    {
+        "file": "emscripten/promise.h",
+        "defines": [
+            "EM_PROMISE_FULFILL",
+            "EM_PROMISE_MATCH",
+            "EM_PROMISE_MATCH_RELEASE",
+            "EM_PROMISE_REJECT"
+        ],
+        "structs": {
+            "em_settled_result_t": [
+                "result",
+                "value"
+            ]
+        }
+    },
+    {
+        "file": "emscripten/websocket.h",
+        "structs": {
+            "EmscriptenWebSocketCloseEvent": [
+                "wasClean",
+                "code",
+                "reason"
+            ],
+            "EmscriptenWebSocketMessageEvent": [
+                "data",
+                "numBytes",
+                "isText"
+            ],
+            "EmscriptenWebSocketCreateAttributes": [
+                "protocols"
+            ]
+        }
+    },
+    {
+        "file": "emscripten/webaudio.h",
+        "defines": [
+            "EM_FALSE",
+            "EM_TRUE",
+            "AUDIO_CONTEXT_STATE_SUSPENDED",
+            "AUDIO_CONTEXT_STATE_RUNNING"
+        ],
+        "structs": {
+            "EmscriptenWebAudioCreateAttributes": [
+              "latencyHint",
+              "sampleRate",
+              "renderSizeHint"
+            ],
+            "WebAudioParamDescriptor": [
+              "defaultValue",
+              "minValue",
+              "maxValue",
+              "automationRate"
+            ],
+            "WebAudioWorkletProcessorCreateOptions": [
+              "name",
+              "numAudioParams",
+              "audioParamDescriptors"
+            ],
+            "AudioSampleFrame": [
+              "numberOfChannels",
+              "samplesPerChannel",
+              "data"
+            ],
+            "AudioParamFrame": [
+              "length",
+              "data"
+            ],
+            "EmscriptenAudioWorkletNodeCreateOptions": [
+              "numberOfInputs",
+              "numberOfOutputs",
+              "outputChannelCounts",
+              "channelCount",
+              "channelCountMode",
+              "channelInterpretation"
+            ]
+        }
+    },
+    {
+        "file": "AL/al.h",
+        "defines": [
+          "AL_TRUE",
+          "AL_FALSE",
+          "AL_NONE",
+          "AL_INVALID",
+          "AL_NO_ERROR",
+          "AL_DOPPLER_FACTOR",
+          "AL_DOPPLER_VELOCITY",
+          "AL_SPEED_OF_SOUND",
+          "AL_POSITION",
+          "AL_DIRECTION",
+          "AL_ORIENTATION",
+          "AL_VELOCITY",
+          "AL_GAIN",
+          "AL_MIN_GAIN",
+          "AL_MAX_GAIN",
+          "AL_DISTANCE_MODEL",
+          "AL_INVERSE_DISTANCE",
+          "AL_INVERSE_DISTANCE_CLAMPED",
+          "AL_LINEAR_DISTANCE",
+          "AL_LINEAR_DISTANCE_CLAMPED",
+          "AL_EXPONENT_DISTANCE",
+          "AL_EXPONENT_DISTANCE_CLAMPED",
+          "AL_INVALID_ENUM",
+          "AL_INVALID_NAME",
+          "AL_INVALID_OPERATION",
+          "AL_INVALID_VALUE",
+          "AL_OUT_OF_MEMORY",
+          "AL_PLAYING",
+          "AL_PAUSED",
+          "AL_STOPPED",
+          "AL_INITIAL",
+          "AL_STATIC",
+          "AL_STREAMING",
+          "AL_UNDETERMINED",
+          "AL_UNUSED",
+          "AL_PENDING",
+          "AL_PROCESSED",
+          "AL_BITS",
+          "AL_BUFFER",
+          "AL_BUFFERS_PROCESSED",
+          "AL_BUFFERS_QUEUED",
+          "AL_BYTE_OFFSET",
+          "AL_CHANNELS",
+          "AL_CONE_INNER_ANGLE",
+          "AL_CONE_OUTER_ANGLE",
+          "AL_CONE_OUTER_GAIN",
+          "AL_EXTENSIONS",
+          "AL_FORMAT_MONO8",
+          "AL_FORMAT_MONO16",
+          "AL_FORMAT_STEREO8",
+          "AL_FORMAT_STEREO16",
+          "AL_FREQUENCY",
+          "AL_LOOPING",
+          "AL_MAX_DISTANCE",
+          "AL_PITCH",
+          "AL_REFERENCE_DISTANCE",
+          "AL_RENDERER",
+          "AL_ROLLOFF_FACTOR",
+          "AL_SAMPLE_OFFSET",
+          "AL_SEC_OFFSET",
+          "AL_SIZE",
+          "AL_SOURCE_RELATIVE",
+          "AL_SOURCE_STATE",
+          "AL_SOURCE_TYPE",
+          "AL_VENDOR",
+          "AL_VERSION"
+        ]
+    },
+    {
+        "file": "AL/alc.h",
+        "defines": [
+          "ALC_TRUE",
+          "ALC_FALSE",
+          "ALC_NO_ERROR",
+          "ALC_INVALID_DEVICE",
+          "ALC_INVALID_CONTEXT",
+          "ALC_INVALID_VALUE",
+          "ALC_INVALID_ENUM",
+          "ALC_OUT_OF_MEMORY",
+          "ALC_MAJOR_VERSION",
+          "ALC_MINOR_VERSION",
+          "ALC_ATTRIBUTES_SIZE",
+          "ALC_ALL_ATTRIBUTES",
+          "ALC_DEFAULT_DEVICE_SPECIFIER",
+          "ALC_DEVICE_SPECIFIER",
+          "ALC_EXTENSIONS",
+          "ALC_FREQUENCY",
+          "ALC_REFRESH",
+          "ALC_SYNC",
+          "ALC_MONO_SOURCES",
+          "ALC_STEREO_SOURCES",
+          "ALC_CAPTURE_DEVICE_SPECIFIER",
+          "ALC_CAPTURE_DEFAULT_DEVICE_SPECIFIER",
+          "ALC_CAPTURE_SAMPLES"
+        ]
+    },
+    {
+        "file": "AL/alext.h",
+        "defines": [
+          "ALC_HRTF_SOFT",
+          "ALC_DONT_CARE_SOFT",
+          "ALC_HRTF_STATUS_SOFT",
+          "ALC_HRTF_DISABLED_SOFT",
+          "ALC_HRTF_ENABLED_SOFT",
+          "ALC_HRTF_DENIED_SOFT",
+          "ALC_HRTF_REQUIRED_SOFT",
+          "ALC_HRTF_HEADPHONES_DETECTED_SOFT",
+          "ALC_HRTF_UNSUPPORTED_FORMAT_SOFT",
+          "ALC_NUM_HRTF_SPECIFIERS_SOFT",
+          "ALC_HRTF_SPECIFIER_SOFT",
+          "ALC_HRTF_ID_SOFT",
+          "AL_FORMAT_MONO_FLOAT32",
+          "AL_FORMAT_STEREO_FLOAT32",
+          "AL_LOOP_POINTS_SOFT",
+          "AL_SOURCE_DISTANCE_MODEL",
+          "AL_SOURCE_SPATIALIZE_SOFT",
+          "AL_AUTO_SOFT"
+        ]
+    },
+    {
+        "file": "EGL/egl.h",
+        "defines": [
+          "EGL_FALSE",
+          "EGL_TRUE",
+          "EGL_DEFAULT_DISPLAY",
+          "EGL_NO_CONTEXT",
+          "EGL_NO_DISPLAY",
+          "EGL_NO_SURFACE",
+          "EGL_DONT_CARE",
+          "EGL_UNKNOWN",
+          "EGL_NONE",
+          "EGL_SUCCESS",
+          "EGL_NOT_INITIALIZED",
+          "EGL_BAD_ACCESS",
+          "EGL_BAD_ATTRIBUTE",
+          "EGL_BAD_CONFIG",
+          "EGL_BAD_CONTEXT",
+          "EGL_BAD_DISPLAY",
+          "EGL_BAD_MATCH",
+          "EGL_BAD_PARAMETER",
+          "EGL_BAD_SURFACE",
+          "EGL_CONTEXT_LOST",
+          "EGL_BUFFER_SIZE",
+          "EGL_ALPHA_SIZE",
+          "EGL_BLUE_SIZE",
+          "EGL_GREEN_SIZE",
+          "EGL_RED_SIZE",
+          "EGL_DEPTH_SIZE",
+          "EGL_STENCIL_SIZE",
+          "EGL_CONFIG_CAVEAT",
+          "EGL_CONFIG_ID",
+          "EGL_LEVEL",
+          "EGL_MAX_PBUFFER_HEIGHT",
+          "EGL_MAX_PBUFFER_PIXELS",
+          "EGL_MAX_PBUFFER_WIDTH",
+          "EGL_NATIVE_RENDERABLE",
+          "EGL_NATIVE_VISUAL_ID",
+          "EGL_NATIVE_VISUAL_TYPE",
+          "EGL_SAMPLES",
+          "EGL_SAMPLE_BUFFERS",
+          "EGL_SURFACE_TYPE",
+          "EGL_WINDOW_BIT",
+          "EGL_TRANSPARENT_TYPE",
+          "EGL_TRANSPARENT_BLUE_VALUE",
+          "EGL_TRANSPARENT_GREEN_VALUE",
+          "EGL_TRANSPARENT_RED_VALUE",
+          "EGL_BIND_TO_TEXTURE_RGB",
+          "EGL_BIND_TO_TEXTURE_RGBA",
+          "EGL_MIN_SWAP_INTERVAL",
+          "EGL_MAX_SWAP_INTERVAL",
+          "EGL_LUMINANCE_SIZE",
+          "EGL_ALPHA_MASK_SIZE",
+          "EGL_COLOR_BUFFER_TYPE",
+          "EGL_RGB_BUFFER",
+          "EGL_RENDERABLE_TYPE",
+          "EGL_OPENGL_ES2_BIT",
+          "EGL_CONFORMANT",
+          "EGL_VENDOR",
+          "EGL_VERSION",
+          "EGL_EXTENSIONS",
+          "EGL_HEIGHT",
+          "EGL_WIDTH",
+          "EGL_LARGEST_PBUFFER",
+          "EGL_DRAW",
+          "EGL_READ",
+          "EGL_TEXTURE_FORMAT",
+          "EGL_TEXTURE_TARGET",
+          "EGL_MIPMAP_TEXTURE",
+          "EGL_MIPMAP_LEVEL",
+          "EGL_BACK_BUFFER",
+          "EGL_RENDER_BUFFER",
+          "EGL_CLIENT_APIS",
+          "EGL_HORIZONTAL_RESOLUTION",
+          "EGL_VERTICAL_RESOLUTION",
+          "EGL_PIXEL_ASPECT_RATIO",
+          "EGL_SWAP_BEHAVIOR",
+          "EGL_BUFFER_DESTROYED",
+          "EGL_CONTEXT_CLIENT_TYPE",
+          "EGL_CONTEXT_CLIENT_VERSION",
+          "EGL_MULTISAMPLE_RESOLVE",
+          "EGL_MULTISAMPLE_RESOLVE_DEFAULT",
+          "EGL_OPENGL_ES_API"
+        ]
+    },
+    {
+        "file": "EGL/eglext.h",
+        "defines": [
+          "EGL_CONTEXT_PRIORITY_LEVEL_IMG",
+          "EGL_CONTEXT_PRIORITY_LOW_IMG"
+        ]
+    },
+    {
+        "file": "GL/gl.h",
+        "defines": [
+          "GL_ACTIVE_ATTRIBUTES",
+          "GL_ACTIVE_ATTRIBUTE_MAX_LENGTH",
+          "GL_ACTIVE_TEXTURE",
+          "GL_ACTIVE_UNIFORMS",
+          "GL_ACTIVE_UNIFORM_BLOCKS",
+          "GL_ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH",
+          "GL_ACTIVE_UNIFORM_MAX_LENGTH",
+          "GL_ADD",
+          "GL_ALPHA",
+          "GL_ALPHA_SCALE",
+          "GL_ALPHA_TEST",
+          "GL_ALPHA_TEST_FUNC",
+          "GL_ALPHA_TEST_REF",
+          "GL_ALWAYS",
+          "GL_AMBIENT",
+          "GL_ARRAY_BUFFER",
+          "GL_ARRAY_BUFFER_BINDING",
+          "GL_BGRA",
+          "GL_BLEND",
+          "GL_BUFFER_MAP_POINTER",
+          "GL_BYTE",
+          "GL_CLAMP_TO_EDGE",
+          "GL_CLIP_PLANE0",
+          "GL_COLOR_ARRAY",
+          "GL_COLOR_ARRAY_POINTER",
+          "GL_COLOR_ARRAY_SIZE",
+          "GL_COLOR_ARRAY_STRIDE",
+          "GL_COLOR_ARRAY_TYPE",
+          "GL_COLOR_ATTACHMENT0",
+          "GL_COLOR_BUFFER_BIT",
+          "GL_COMBINE",
+          "GL_COMBINE_ALPHA",
+          "GL_COMBINE_RGB",
+          "GL_COMPRESSED_TEXTURE_FORMATS",
+          "GL_CONSTANT",
+          "GL_COPY_READ_BUFFER",
+          "GL_COPY_READ_BUFFER_BINDING",
+          "GL_COPY_WRITE_BUFFER",
+          "GL_COPY_WRITE_BUFFER_BINDING",
+          "GL_CULL_FACE",
+          "GL_CURRENT_PROGRAM",
+          "GL_DECAL",
+          "GL_DEPTH24_STENCIL8",
+          "GL_DEPTH_ATTACHMENT",
+          "GL_DEPTH_COMPONENT",
+          "GL_DEPTH_COMPONENT16",
+          "GL_DEPTH_COMPONENT24",
+          "GL_DEPTH_STENCIL",
+          "GL_DEPTH_TEST",
+          "GL_DIFFUSE",
+          "GL_DITHER",
+          "GL_DOUBLE",
+          "GL_DRAW_FRAMEBUFFER",
+          "GL_DYNAMIC_COPY",
+          "GL_DYNAMIC_DRAW",
+          "GL_DYNAMIC_READ",
+          "GL_ELEMENT_ARRAY_BUFFER",
+          "GL_ELEMENT_ARRAY_BUFFER_BINDING",
+          "GL_EQUAL",
+          "GL_EXP",
+          "GL_EXP2",
+          "GL_EXTENSIONS",
+          "GL_FALSE",
+          "GL_FLOAT",
+          "GL_FOG",
+          "GL_FOG_COLOR",
+          "GL_FOG_DENSITY",
+          "GL_FOG_END",
+          "GL_FOG_MODE",
+          "GL_FOG_START",
+          "GL_FRAGMENT_SHADER",
+          "GL_FRAMEBUFFER",
+          "GL_FRAMEBUFFER_BINDING",
+          "GL_FRONT",
+          "GL_FRONT_AND_BACK",
+          "GL_GEQUAL",
+          "GL_GREATER",
+          "GL_HALF_FLOAT",
+          "GL_INFO_LOG_LENGTH",
+          "GL_INT",
+          "GL_INTERPOLATE",
+          "GL_INT_2_10_10_10_REV",
+          "GL_INVALID_ENUM",
+          "GL_INVALID_OPERATION",
+          "GL_INVALID_VALUE",
+          "GL_LEQUAL",
+          "GL_LESS",
+          "GL_LIGHT0",
+          "GL_LIGHTING",
+          "GL_LIGHT_MODEL_AMBIENT",
+          "GL_LIGHT_MODEL_TWO_SIDE",
+          "GL_LINEAR",
+          "GL_LUMINANCE",
+          "GL_LUMINANCE_ALPHA",
+          "GL_MAJOR_VERSION",
+          "GL_MAP_FLUSH_EXPLICIT_BIT",
+          "GL_MAP_INVALIDATE_BUFFER_BIT",
+          "GL_MAP_INVALIDATE_RANGE_BIT",
+          "GL_MAP_READ_BIT",
+          "GL_MAP_UNSYNCHRONIZED_BIT",
+          "GL_MAP_WRITE_BIT",
+          "GL_MATRIX_MODE",
+          "GL_MAX_CLIP_PLANES",
+          "GL_MAX_COMBINED_UNIFORM_BLOCKS",
+          "GL_MAX_FRAGMENT_UNIFORM_COMPONENTS_ARB",
+          "GL_MAX_TEXTURE_COORDS",
+          "GL_MAX_TEXTURE_IMAGE_UNITS",
+          "GL_MAX_TEXTURE_UNITS",
+          "GL_MAX_UNIFORM_LOCATIONS",
+          "GL_MAX_VARYING_FLOATS_ARB",
+          "GL_MAX_VERTEX_ATTRIBS",
+          "GL_MAX_VERTEX_UNIFORM_COMPONENTS_ARB",
+          "GL_MINOR_VERSION",
+          "GL_MODELVIEW",
+          "GL_MODELVIEW_MATRIX",
+          "GL_MODULATE",
+          "GL_NEAREST",
+          "GL_NEVER",
+          "GL_NORMAL_ARRAY",
+          "GL_NOTEQUAL",
+          "GL_NO_ERROR",
+          "GL_NUM_COMPRESSED_TEXTURE_FORMATS",
+          "GL_NUM_EXTENSIONS",
+          "GL_NUM_PROGRAM_BINARY_FORMATS",
+          "GL_NUM_SHADER_BINARY_FORMATS",
+          "GL_OBJECT_INFO_LOG_LENGTH_ARB",
+          "GL_OBJECT_SHADER_SOURCE_LENGTH_ARB",
+          "GL_ONE_MINUS_SRC_ALPHA",
+          "GL_ONE_MINUS_SRC_COLOR",
+          "GL_OPERAND0_ALPHA",
+          "GL_OPERAND0_RGB",
+          "GL_OPERAND1_ALPHA",
+          "GL_OPERAND1_RGB",
+          "GL_OPERAND2_ALPHA",
+          "GL_OPERAND2_RGB",
+          "GL_PACK_ROW_LENGTH",
+          "GL_PIXEL_PACK_BUFFER",
+          "GL_PIXEL_PACK_BUFFER_BINDING",
+          "GL_PIXEL_UNPACK_BUFFER",
+          "GL_PIXEL_UNPACK_BUFFER_BINDING",
+          "GL_POLYGON_OFFSET_FILL",
+          "GL_POSITION",
+          "GL_PREVIOUS",
+          "GL_PRIMARY_COLOR",
+          "GL_PROJECTION",
+          "GL_PROJECTION_MATRIX",
+          "GL_QUADS",
+          "GL_READ_FRAMEBUFFER",
+          "GL_READ_FRAMEBUFFER_BINDING",
+          "GL_RED",
+          "GL_RED_INTEGER",
+          "GL_RENDERBUFFER",
+          "GL_RENDERBUFFER_BINDING",
+          "GL_RENDERER",
+          "GL_REPLACE",
+          "GL_RG",
+          "GL_RGB",
+          "GL_RGBA",
+          "GL_RGBA16F",
+          "GL_RGBA32F",
+          "GL_RGBA_INTEGER",
+          "GL_RGB_INTEGER",
+          "GL_RGB_SCALE",
+          "GL_RG_INTEGER",
+          "GL_SAMPLER_BINDING",
+          "GL_SAMPLE_ALPHA_TO_COVERAGE",
+          "GL_SAMPLE_COVERAGE",
+          "GL_SCISSOR_TEST",
+          "GL_SHADER_BINARY_FORMATS",
+          "GL_SHADER_COMPILER",
+          "GL_SHADER_SOURCE_LENGTH",
+          "GL_SHADER_TYPE",
+          "GL_SHADING_LANGUAGE_VERSION",
+          "GL_SHININESS",
+          "GL_SHORT",
+          "GL_SPECULAR",
+          "GL_SRC0_ALPHA",
+          "GL_SRC0_RGB",
+          "GL_SRC1_ALPHA",
+          "GL_SRC1_RGB",
+          "GL_SRC2_ALPHA",
+          "GL_SRC2_RGB",
+          "GL_SRC_ALPHA",
+          "GL_SRC_COLOR",
+          "GL_SRGB_ALPHA_EXT",
+          "GL_SRGB_EXT",
+          "GL_STACK_UNDERFLOW",
+          "GL_STATIC_COPY",
+          "GL_STATIC_DRAW",
+          "GL_STATIC_READ",
+          "GL_STENCIL_TEST",
+          "GL_STREAM_COPY",
+          "GL_STREAM_DRAW",
+          "GL_STREAM_READ",
+          "GL_SUBTRACT",
+          "GL_TEXTURE",
+          "GL_TEXTURE0",
+          "GL_TEXTURE_1D",
+          "GL_TEXTURE_2D",
+          "GL_TEXTURE_3D",
+          "GL_TEXTURE_BINDING_2D",
+          "GL_TEXTURE_BINDING_2D_ARRAY",
+          "GL_TEXTURE_BINDING_3D",
+          "GL_TEXTURE_BINDING_CUBE_MAP",
+          "GL_TEXTURE_BUFFER",
+          "GL_TEXTURE_COMPRESSION_HINT",
+          "GL_TEXTURE_COORD_ARRAY",
+          "GL_TEXTURE_COORD_ARRAY_POINTER",
+          "GL_TEXTURE_COORD_ARRAY_SIZE",
+          "GL_TEXTURE_COORD_ARRAY_STRIDE",
+          "GL_TEXTURE_COORD_ARRAY_TYPE",
+          "GL_TEXTURE_CUBE_MAP",
+          "GL_TEXTURE_ENV",
+          "GL_TEXTURE_ENV_COLOR",
+          "GL_TEXTURE_ENV_MODE",
+          "GL_TEXTURE_MAG_FILTER",
+          "GL_TEXTURE_MATRIX",
+          "GL_TEXTURE_MIN_FILTER",
+          "GL_TEXTURE_WRAP_S",
+          "GL_TEXTURE_WRAP_T",
+          "GL_TRANSFORM_FEEDBACK_BINDING",
+          "GL_TRANSFORM_FEEDBACK_BUFFER",
+          "GL_TRANSFORM_FEEDBACK_BUFFER_BINDING",
+          "GL_TRIANGLE_FAN",
+          "GL_TRIANGLE_STRIP",
+          "GL_TRUE",
+          "GL_UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES",
+          "GL_UNIFORM_BLOCK_NAME_LENGTH",
+          "GL_UNIFORM_BUFFER",
+          "GL_UNIFORM_BUFFER_BINDING",
+          "GL_UNPACK_ALIGNMENT",
+          "GL_UNPACK_ROW_LENGTH",
+          "GL_UNSIGNED_BYTE",
+          "GL_UNSIGNED_INT",
+          "GL_UNSIGNED_INT_10F_11F_11F_REV",
+          "GL_UNSIGNED_INT_24_8",
+          "GL_UNSIGNED_INT_2_10_10_10_REV",
+          "GL_UNSIGNED_INT_5_9_9_9_REV",
+          "GL_UNSIGNED_SHORT",
+          "GL_UNSIGNED_SHORT_4_4_4_4",
+          "GL_UNSIGNED_SHORT_5_5_5_1",
+          "GL_UNSIGNED_SHORT_5_6_5",
+          "GL_VENDOR",
+          "GL_VERSION",
+          "GL_VERTEX_ARRAY",
+          "GL_VERTEX_ARRAY_BINDING",
+          "GL_VERTEX_ARRAY_POINTER",
+          "GL_VERTEX_ARRAY_SIZE",
+          "GL_VERTEX_ARRAY_STRIDE",
+          "GL_VERTEX_ARRAY_TYPE",
+          "GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING",
+          "GL_VERTEX_ATTRIB_ARRAY_ENABLED",
+          "GL_VERTEX_ATTRIB_ARRAY_NORMALIZED",
+          "GL_VERTEX_ATTRIB_ARRAY_POINTER",
+          "GL_VERTEX_ATTRIB_ARRAY_SIZE",
+          "GL_VERTEX_ATTRIB_ARRAY_STRIDE",
+          "GL_VERTEX_ATTRIB_ARRAY_TYPE",
+          "GL_VERTEX_SHADER",
+          "GL_VIEWPORT"
+        ]
+    },
+    {
+        "file": "GL/glew.h",
+        "defines": [
+          "GLEW_OK",
+          "GLEW_NO_ERROR",
+          "GLEW_ERROR_NO_GL_VERSION",
+          "GLEW_ERROR_GL_VERSION_10_ONLY",
+          "GLEW_ERROR_GLX_VERSION_11_ONLY",
+          "GLEW_ERROR_NOT_GLES_VERSION",
+          "GLEW_ERROR_GLES_VERSION",
+          "GLEW_ERROR_NO_EGL_VERSION",
+          "GLEW_ERROR_EGL_VERSION_10_ONLY",
+          "GLEW_VERSION",
+          "GLEW_VERSION_MAJOR",
+          "GLEW_VERSION_MINOR",
+          "GLEW_VERSION_MICRO"
+        ]
+    },
+    {
+        "file": "GL/glut.h",
+        "defines": [
+          "GLUT_RGBA",
+          "GLUT_DOUBLE",
+          "GLUT_ALPHA",
+          "GLUT_DEPTH",
+          "GLUT_STENCIL",
+          "GLUT_MULTISAMPLE",
+          "GLUT_ACTIVE_SHIFT",
+          "GLUT_ACTIVE_CTRL",
+          "GLUT_ACTIVE_ALT",
+          "GLUT_DOWN",
+          "GLUT_UP",
+          "GLUT_KEY_F1",
+          "GLUT_KEY_F2",
+          "GLUT_KEY_F3",
+          "GLUT_KEY_F4",
+          "GLUT_KEY_F5",
+          "GLUT_KEY_F6",
+          "GLUT_KEY_F7",
+          "GLUT_KEY_F8",
+          "GLUT_KEY_F9",
+          "GLUT_KEY_F10",
+          "GLUT_KEY_F11",
+          "GLUT_KEY_F12",
+          "GLUT_KEY_LEFT",
+          "GLUT_KEY_UP",
+          "GLUT_KEY_RIGHT",
+          "GLUT_KEY_DOWN",
+          "GLUT_KEY_PAGE_UP",
+          "GLUT_KEY_PAGE_DOWN",
+          "GLUT_KEY_HOME",
+          "GLUT_KEY_END",
+          "GLUT_KEY_INSERT",
+          "GLUT_WINDOW_X",
+          "GLUT_WINDOW_Y",
+          "GLUT_WINDOW_WIDTH",
+          "GLUT_WINDOW_HEIGHT",
+          "GLUT_WINDOW_STENCIL_SIZE",
+          "GLUT_WINDOW_DEPTH_SIZE",
+          "GLUT_WINDOW_ALPHA_SIZE",
+          "GLUT_WINDOW_NUM_SAMPLES",
+          "GLUT_SCREEN_WIDTH",
+          "GLUT_SCREEN_HEIGHT",
+          "GLUT_INIT_WINDOW_X",
+          "GLUT_INIT_WINDOW_Y",
+          "GLUT_INIT_WINDOW_WIDTH",
+          "GLUT_INIT_WINDOW_HEIGHT",
+          "GLUT_ELAPSED_TIME",
+          "GLUT_CURSOR_RIGHT_ARROW",
+          "GLUT_CURSOR_LEFT_ARROW",
+          "GLUT_CURSOR_INFO",
+          "GLUT_CURSOR_DESTROY",
+          "GLUT_CURSOR_HELP",
+          "GLUT_CURSOR_CYCLE",
+          "GLUT_CURSOR_SPRAY",
+          "GLUT_CURSOR_WAIT",
+          "GLUT_CURSOR_TEXT",
+          "GLUT_CURSOR_CROSSHAIR",
+          "GLUT_CURSOR_UP_DOWN",
+          "GLUT_CURSOR_LEFT_RIGHT",
+          "GLUT_CURSOR_TOP_SIDE",
+          "GLUT_CURSOR_BOTTOM_SIDE",
+          "GLUT_CURSOR_LEFT_SIDE",
+          "GLUT_CURSOR_RIGHT_SIDE",
+          "GLUT_CURSOR_TOP_LEFT_CORNER",
+          "GLUT_CURSOR_TOP_RIGHT_CORNER",
+          "GLUT_CURSOR_BOTTOM_RIGHT_CORNER",
+          "GLUT_CURSOR_BOTTOM_LEFT_CORNER",
+          "GLUT_CURSOR_INHERIT",
+          "GLUT_CURSOR_NONE",
+          "GLUT_CURSOR_FULL_CROSSHAIR"
+        ]
+    },
+    {
+        "file": "GLFW/glfw3.h",
+        "defines": [
+          "GLFW_TRUE",
+          "GLFW_FALSE",
+          "GLFW_RELEASE",
+          "GLFW_PRESS",
+          "GLFW_REPEAT",
+          "GLFW_KEY_UNKNOWN",
+          "GLFW_KEY_SPACE",
+          "GLFW_KEY_APOSTROPHE",
+          "GLFW_KEY_COMMA",
+          "GLFW_KEY_MINUS",
+          "GLFW_KEY_PERIOD",
+          "GLFW_KEY_SLASH",
+          "GLFW_KEY_0",
+          "GLFW_KEY_1",
+          "GLFW_KEY_2",
+          "GLFW_KEY_3",
+          "GLFW_KEY_4",
+          "GLFW_KEY_5",
+          "GLFW_KEY_6",
+          "GLFW_KEY_7",
+          "GLFW_KEY_8",
+          "GLFW_KEY_9",
+          "GLFW_KEY_SEMICOLON",
+          "GLFW_KEY_EQUAL",
+          "GLFW_KEY_A",
+          "GLFW_KEY_B",
+          "GLFW_KEY_C",
+          "GLFW_KEY_D",
+          "GLFW_KEY_E",
+          "GLFW_KEY_F",
+          "GLFW_KEY_G",
+          "GLFW_KEY_H",
+          "GLFW_KEY_I",
+          "GLFW_KEY_J",
+          "GLFW_KEY_K",
+          "GLFW_KEY_L",
+          "GLFW_KEY_M",
+          "GLFW_KEY_N",
+          "GLFW_KEY_O",
+          "GLFW_KEY_P",
+          "GLFW_KEY_Q",
+          "GLFW_KEY_R",
+          "GLFW_KEY_S",
+          "GLFW_KEY_T",
+          "GLFW_KEY_U",
+          "GLFW_KEY_V",
+          "GLFW_KEY_W",
+          "GLFW_KEY_X",
+          "GLFW_KEY_Y",
+          "GLFW_KEY_Z",
+          "GLFW_KEY_LEFT_BRACKET",
+          "GLFW_KEY_BACKSLASH",
+          "GLFW_KEY_RIGHT_BRACKET",
+          "GLFW_KEY_GRAVE_ACCENT",
+          "GLFW_KEY_ESCAPE",
+          "GLFW_KEY_ENTER",
+          "GLFW_KEY_TAB",
+          "GLFW_KEY_BACKSPACE",
+          "GLFW_KEY_INSERT",
+          "GLFW_KEY_DELETE",
+          "GLFW_KEY_RIGHT",
+          "GLFW_KEY_LEFT",
+          "GLFW_KEY_DOWN",
+          "GLFW_KEY_UP",
+          "GLFW_KEY_PAGE_UP",
+          "GLFW_KEY_PAGE_DOWN",
+          "GLFW_KEY_HOME",
+          "GLFW_KEY_END",
+          "GLFW_KEY_CAPS_LOCK",
+          "GLFW_KEY_SCROLL_LOCK",
+          "GLFW_KEY_NUM_LOCK",
+          "GLFW_KEY_PRINT_SCREEN",
+          "GLFW_KEY_PAUSE",
+          "GLFW_KEY_F1",
+          "GLFW_KEY_F2",
+          "GLFW_KEY_F3",
+          "GLFW_KEY_F4",
+          "GLFW_KEY_F5",
+          "GLFW_KEY_F6",
+          "GLFW_KEY_F7",
+          "GLFW_KEY_F8",
+          "GLFW_KEY_F9",
+          "GLFW_KEY_F10",
+          "GLFW_KEY_F11",
+          "GLFW_KEY_F12",
+          "GLFW_KEY_F13",
+          "GLFW_KEY_F14",
+          "GLFW_KEY_F15",
+          "GLFW_KEY_F16",
+          "GLFW_KEY_F17",
+          "GLFW_KEY_F18",
+          "GLFW_KEY_F19",
+          "GLFW_KEY_F20",
+          "GLFW_KEY_F21",
+          "GLFW_KEY_F22",
+          "GLFW_KEY_F23",
+          "GLFW_KEY_F24",
+          "GLFW_KEY_F25",
+          "GLFW_KEY_KP_0",
+          "GLFW_KEY_KP_1",
+          "GLFW_KEY_KP_2",
+          "GLFW_KEY_KP_3",
+          "GLFW_KEY_KP_4",
+          "GLFW_KEY_KP_5",
+          "GLFW_KEY_KP_6",
+          "GLFW_KEY_KP_7",
+          "GLFW_KEY_KP_8",
+          "GLFW_KEY_KP_9",
+          "GLFW_KEY_KP_DECIMAL",
+          "GLFW_KEY_KP_DIVIDE",
+          "GLFW_KEY_KP_MULTIPLY",
+          "GLFW_KEY_KP_SUBTRACT",
+          "GLFW_KEY_KP_ADD",
+          "GLFW_KEY_KP_ENTER",
+          "GLFW_KEY_KP_EQUAL",
+          "GLFW_KEY_LEFT_SHIFT",
+          "GLFW_KEY_LEFT_CONTROL",
+          "GLFW_KEY_LEFT_ALT",
+          "GLFW_KEY_LEFT_SUPER",
+          "GLFW_KEY_RIGHT_SHIFT",
+          "GLFW_KEY_RIGHT_CONTROL",
+          "GLFW_KEY_RIGHT_ALT",
+          "GLFW_KEY_RIGHT_SUPER",
+          "GLFW_KEY_MENU",
+          "GLFW_MOD_SHIFT",
+          "GLFW_MOD_CONTROL",
+          "GLFW_MOD_ALT",
+          "GLFW_MOD_SUPER",
+          "GLFW_MOUSE_BUTTON_LEFT",
+          "GLFW_MOUSE_BUTTON_RIGHT",
+          "GLFW_MOUSE_BUTTON_MIDDLE",
+          "GLFW_FOCUSED",
+          "GLFW_ICONIFIED",
+          "GLFW_RESIZABLE",
+          "GLFW_VISIBLE",
+          "GLFW_DECORATED",
+          "GLFW_TRANSPARENT_FRAMEBUFFER",
+          "GLFW_RED_BITS",
+          "GLFW_GREEN_BITS",
+          "GLFW_BLUE_BITS",
+          "GLFW_ALPHA_BITS",
+          "GLFW_DEPTH_BITS",
+          "GLFW_STENCIL_BITS",
+          "GLFW_ACCUM_RED_BITS",
+          "GLFW_ACCUM_GREEN_BITS",
+          "GLFW_ACCUM_BLUE_BITS",
+          "GLFW_ACCUM_ALPHA_BITS",
+          "GLFW_AUX_BUFFERS",
+          "GLFW_STEREO",
+          "GLFW_SAMPLES",
+          "GLFW_SRGB_CAPABLE",
+          "GLFW_REFRESH_RATE",
+          "GLFW_CLIENT_API",
+          "GLFW_CONTEXT_VERSION_MAJOR",
+          "GLFW_CONTEXT_VERSION_MINOR",
+          "GLFW_CONTEXT_REVISION",
+          "GLFW_CONTEXT_ROBUSTNESS",
+          "GLFW_OPENGL_FORWARD_COMPAT",
+          "GLFW_OPENGL_DEBUG_CONTEXT",
+          "GLFW_OPENGL_PROFILE",
+          "GLFW_SCALE_TO_MONITOR",
+          "GLFW_NO_API",
+          "GLFW_OPENGL_API",
+          "GLFW_NO_ROBUSTNESS",
+          "GLFW_OPENGL_ANY_PROFILE",
+          "GLFW_CURSOR",
+          "GLFW_STICKY_KEYS",
+          "GLFW_STICKY_MOUSE_BUTTONS",
+          "GLFW_LOCK_KEY_MODS",
+          "GLFW_RAW_MOUSE_MOTION",
+          "GLFW_CURSOR_NORMAL",
+          "GLFW_CURSOR_HIDDEN",
+          "GLFW_CURSOR_DISABLED",
+          "GLFW_CONNECTED",
+          "GLFW_DISCONNECTED"
+        ]
+    },
+    {
+        "file": "webgl/webgl1_ext.h",
+        "defines": [
+          "GL_HALF_FLOAT_OES",
+          "GL_UNMASKED_RENDERER_WEBGL",
+          "GL_UNMASKED_VENDOR_WEBGL"
+        ]
+    }
+]

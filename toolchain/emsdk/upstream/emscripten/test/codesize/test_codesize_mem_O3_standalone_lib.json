@@ -1,0 +1,20 @@
+{
+  "a.out.js": 3055,
+  "a.out.js.gz": 1524,
+  "a.out.nodebug.wasm": 5248,
+  "a.out.nodebug.wasm.gz": 2369,
+  "total": 8303,
+  "total_gz": 3893,
+  "sent": [],
+  "imports": [],
+  "exports": [
+    "_initialize",
+    "foo",
+    "memory"
+  ],
+  "funcs": [
+    "$__wasm_call_ctors",
+    "$foo",
+    "$sbrk"
+  ]
+}

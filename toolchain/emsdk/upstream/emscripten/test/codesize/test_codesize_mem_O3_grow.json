@@ -1,0 +1,24 @@
+{
+  "a.out.js": 4154,
+  "a.out.js.gz": 2077,
+  "a.out.nodebug.wasm": 5258,
+  "a.out.nodebug.wasm.gz": 2423,
+  "total": 9412,
+  "total_gz": 4500,
+  "sent": [
+    "a (emscripten_resize_heap)"
+  ],
+  "imports": [
+    "a (emscripten_resize_heap)"
+  ],
+  "exports": [
+    "b (memory)",
+    "c (__main_argc_argv)",
+    "d (_emscripten_stack_alloc)"
+  ],
+  "funcs": [
+    "$_emscripten_stack_alloc",
+    "$main",
+    "$sbrk"
+  ]
+}
